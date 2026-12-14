@@ -1,0 +1,121 @@
+{
+  "config": {
+    "seed": 0,
+    "data": "generated, sklearn digits, own book"
+  },
+  "code_revision": "ae3de89",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "embeddings_neighbours": {
+      "equation": [
+        "undo",
+        "think",
+        "including",
+        "solve",
+        "an"
+      ],
+      "number": [
+        "stands",
+        "largest",
+        "care",
+        "replaces",
+        "for"
+      ]
+    },
+    "seq2seq_words_to_equation_exact": 1.0,
+    "masked_encoder_symbol_accuracy": 0.8330000042915344,
+    "question_topic_leave_one_out_accuracy": 0.14705882352941177,
+    "entities_example": [
+      [
+        "OPERATOR",
+        "times"
+      ],
+      [
+        "VARIABLE",
+        "x"
+      ],
+      [
+        "OPERATOR",
+        "plus"
+      ],
+      [
+        "NUMBER",
+        "2"
+      ],
+      [
+        "OPERATOR",
+        "equals"
+      ],
+      [
+        "NUMBER",
+        "14"
+      ]
+    ],
+    "summary_vs_handwritten_reference": {
+      "textrank": {
+        "rouge_l": 0.2891566265060241,
+        "bleu": 0.166887086590326
+      },
+      "first_three_sentences": {
+        "rouge_l": 0.2891566265060241,
+        "bleu": 0.166887086590326
+      },
+      "picked_the_first_three": true
+    },
+    "segmentation_iou": 0.9936444759368896,
+    "detection_at_iou_0.5": 0.9800000190734863,
+    "keypoint_error_pixels": 0.5895434021949768,
+    "tracking_id_switches": 0,
+    "video_direction_accuracy": {
+      "frames_in_order": 1.0,
+      "frames_averaged": 0.5233333110809326
+    },
+    "image_text_retrieval_accuracy": 1.0,
+    "diffusion_mean_distance_to_nearest_real_digit": {
+      "generated": 1.5431638956069946,
+      "random_pixels": 3.566509962081909
+    },
+    "nerf_unseen_view_psnr_db": 25.827587127685547,
+    "speaker_id_accuracy_5_computer_voices": 0.2571428571428571,
+    "melody": {
+      "notes": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0
+      ],
+      "wav_bytes": 51244
+    },
+    "recommender_rmse_on_unseen": {
+      "factorisation": 0.12873991818303732,
+      "item_average": 1.393320875997395
+    },
+    "graph_net_rmse_hidden_topic": {
+      "topic_graph": 0.12065784125459023,
+      "no_links": 0.239378894607395
+    },
+    "tabular_log_loss": {
+      "network": 0.568254292011261,
+      "boosting": 0.5709421265410495
+    },
+    "federated_log_loss": {
+      "federated_5_schools": 0.5699472926944831,
+      "pooled": 0.5700585530732982
+    },
+    "edge_export": {
+      "bytes": 16049,
+      "ms_per_call_one_thread": 0.0891604969999662,
+      "same_as_original": true
+    },
+    "integrity_copied_pair_ranked_first": true
+  }
+}
