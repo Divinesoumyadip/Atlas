@@ -8,7 +8,7 @@ from torch.nn import functional as F
 
 
 def digits() -> Tensor:
-    return torch.tensor(load_digits().data / 16, dtype=torch.float32)
+    return torch.from_numpy(load_digits().data / 16).float()
 
 
 class VAE(nn.Module):
@@ -79,7 +79,7 @@ def practise(policy: str, episodes: int, seed: int = 0) -> float:
 
     def run(learn: bool) -> int:
         state = 0
-        for step in range(1, 201):
+        for _step in range(1, 201):
             if policy == "random" or (learn and rng.random() < 0.1):
                 action = int(rng.integers(3))
             else:
@@ -92,7 +92,7 @@ def practise(policy: str, episodes: int, seed: int = 0) -> float:
             state = after
             if state == 7:
                 break
-        return step
+        return _step
 
     if policy == "q":
         for _ in range(episodes):
