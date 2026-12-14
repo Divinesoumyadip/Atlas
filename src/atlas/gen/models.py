@@ -23,7 +23,8 @@ class VAE(nn.Module):
         z = mean + torch.randn_like(mean) * (logvar / 2).exp()
         recon = F.binary_cross_entropy_with_logits(self.decode(z), x, reduction="sum")
         kl = -0.5 * (1 + logvar - mean**2 - logvar.exp()).sum()
-        return (recon + kl) / len(x)
+        total: Tensor = (recon + kl) / len(x)
+        return total
 
 
 def train_vae(x: Tensor, steps: int) -> tuple[VAE, list[float]]:
