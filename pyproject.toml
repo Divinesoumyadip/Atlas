@@ -3,11 +3,13 @@ name = "atlas"
 version = "0.1.0"
 description = "An AI algebra tutor grounded in the school's own books"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.0",
     "psycopg[binary]>=3.3.10",
     "pypdf>=7.3.1",
+    "scikit-learn>=1.10",
+    "torch>=2.15.0",
 ]
 
 [dependency-groups]

@@ -4,7 +4,7 @@ An algebra tutor that answers only from the school's own books. Current phase: *
 
 ## Run it
 
-Needs Python 3.11 or newer and [uv](https://docs.astral.sh/uv/).
+Needs Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 make setup     # create .venv from uv.lock
