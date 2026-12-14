@@ -10,7 +10,7 @@
     "students": 1000,
     "data": "synthetic (atlas.mastery.simulate)"
   },
-  "code_revision": "b9ee19d",
+  "code_revision": "ee9bb21",
   "versions": {
     "python": "3.13.18",
     "numpy": "2.5.5",
@@ -170,7 +170,7 @@
           "precision": 0.7215926493108729,
           "recall": 0.8209059233449477,
           "f1": 0.7680521597392013,
-          "pr_auc": 0.8054997685239023
+          "pr_auc": 0.8054846367619399
         },
         "ridge_logistic": {
           "train_accuracy": 0.7043513349922658,

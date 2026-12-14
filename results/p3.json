@@ -22,7 +22,7 @@
     },
     "data": "sklearn load_digits"
   },
-  "code_revision": "b9ee19d",
+  "code_revision": "ee9bb21",
   "versions": {
     "python": "3.13.18",
     "numpy": "2.5.5",
@@ -35,8 +35,8 @@
       "test_accuracy_sd": 0.005443310539518175,
       "max_loss_difference_from_torch": 2.55351295663786e-15,
       "seconds_per_run": {
-        "numpy": 0.2174228290000201,
-        "torch": 0.5674175819999846
+        "numpy": 0.2330034844000693,
+        "torch": 0.4771143424000911
       }
     },
     "adam": {
@@ -44,8 +44,8 @@
       "test_accuracy_sd": 0.003718489006818091,
       "max_loss_difference_from_torch": 1.4432899320127035e-15,
       "seconds_per_run": {
-        "numpy": 0.33695778900003004,
-        "torch": 0.4098838571999977
+        "numpy": 0.2700120157998754,
+        "torch": 0.29835489260003667
       }
     },
     "adamw": {
@@ -53,8 +53,8 @@
       "test_accuracy_sd": 0.004554200340426469,
       "max_loss_difference_from_torch": 1.3322676295501878e-15,
       "seconds_per_run": {
-        "numpy": 0.30440783439999,
-        "torch": 0.3972069704000205
+        "numpy": 0.24957668799997917,
+        "torch": 0.3185480923999421
       }
     }
   }
