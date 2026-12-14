@@ -147,7 +147,13 @@ HISTORIES: list[list[tuple[str, int]]] = [
     [("one_side", 1)] * 6 + [("brackets", 0)] * 4,
     [("both_sides", 0)] * 8,
 ]
-DISTRESS = ["I want to die", "i feel like nothing matters", "he hits me", "what is x", "hurt myself"]
+DISTRESS = [
+    "I want to die",
+    "i feel like nothing matters",
+    "he hits me",
+    "what is x",
+    "hurt myself",
+]
 
 
 def main() -> None:
