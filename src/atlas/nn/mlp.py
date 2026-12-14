@@ -1,5 +1,7 @@
 """A multi-layer perceptron built on the autograd engine."""
 
+from itertools import pairwise
+
 import numpy as np
 
 from atlas.nn.autograd import Array, Tensor
@@ -11,7 +13,7 @@ def init_weights(sizes: list[int], seed: int) -> list[Array]:
         raise ValueError("need at least an input and an output size")
     rng = np.random.default_rng(seed)
     out: list[Array] = []
-    for n_in, n_out in zip(sizes, sizes[1:], strict=False):
+    for n_in, n_out in pairwise(sizes):
         out += [rng.normal(0, np.sqrt(2 / n_in), (n_in, n_out)), np.zeros(n_out)]
     return out
 

@@ -1,6 +1,8 @@
 """P2: mastery models on students never seen in training, over five simulated cohorts."""
 
 import json
+from functools import partial
+from typing import Any
 
 import numpy as np
 from sklearn.cluster import AgglomerativeClustering, KMeans
@@ -53,6 +55,14 @@ def one_cohort(seed: int) -> dict[str, dict[str, float]]:
     return out
 
 
+def scores(model: Any, data: np.ndarray) -> np.ndarray:
+    for method in ("predict_proba", "decision_function"):
+        if hasattr(model, method):
+            out = getattr(model, method)(data)
+            return np.asarray(out[:, 1] if out.ndim == 2 else out)
+    return np.asarray(model.predict(data))
+
+
 def model_zoo(t: Table, seed: int) -> dict[str, object]:
     """One cohort, validation students only: a wide look, not a model selection."""
     train, valid, _ = split_by_student(t, seed)
@@ -63,7 +73,8 @@ def model_zoo(t: Table, seed: int) -> dict[str, object]:
     models = {
         "linear_regression": LinearRegression(),
         "lasso_logistic": make_pipeline(
-            StandardScaler(), LogisticRegression(alpha=100, l1_ratio=1, solver="saga", max_iter=3000)
+            StandardScaler(),
+            LogisticRegression(alpha=100, l1_ratio=1, solver="saga", max_iter=3000),
         ),
         "ridge_logistic": logistic,
         "knn_50": make_pipeline(StandardScaler(), KNeighborsClassifier(50)),
@@ -81,13 +92,7 @@ def model_zoo(t: Table, seed: int) -> dict[str, object]:
     for name, model in models.items():
         rows = few if name.startswith("svm") else slice(None)
         model.fit(x[rows], y[rows])
-        score = lambda data, m=model: (  # noqa: E731
-            m.predict_proba(data)[:, 1]
-            if hasattr(m, "predict_proba")
-            else m.decision_function(data)
-            if hasattr(m, "decision_function")
-            else m.predict(data)
-        )
+        score = partial(scores, model)
         s = score(xv)
         threshold = 0.0 if name.startswith("svm") else 0.5
         label = (s > threshold).astype(int)

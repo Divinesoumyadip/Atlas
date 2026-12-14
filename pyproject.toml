@@ -45,3 +45,8 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 strict = true
 files = ["src", "scripts"]
 mypy_path = "scripts"
+untyped_calls_exclude = ["torch", "sklearn"]
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*"]
+ignore_missing_imports = true

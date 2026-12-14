@@ -1,0 +1,625 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "data_seed": 7,
+    "train": 20000,
+    "test": 500,
+    "merges": 30,
+    "context": 48,
+    "layers": 3,
+    "heads": 4,
+    "width": 128,
+    "steps": 4000,
+    "batch": 64,
+    "lr": 0.003,
+    "warmup": 200,
+    "weight_decay": 0.05,
+    "clip": 1.0
+  },
+  "code_revision": "b9ee19d",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "with_steps": [
+      {
+        "seed": 0,
+        "parameters": 605952,
+        "vocab": 37,
+        "train_seconds": 488,
+        "loss_every_500": [
+          3.5934,
+          0.5941,
+          0.4933,
+          0.445,
+          0.4361,
+          0.4177,
+          0.4185,
+          0.4182,
+          0.4254
+        ],
+        "valid": {
+          "perplexity": 1.5279617206504859,
+          "answer_accuracy": 0.846,
+          "all_lines_valid": 0.818,
+          "failures": [
+            {
+              "problem": "5x-13=4x-17",
+              "output": "3x-13=-17\nx-\nx=-6\n",
+              "expected": "x-13=-17\nx=-4\nx=-4\n"
+            },
+            {
+              "problem": "8x+10=7x+1",
+              "output": "3x+10=1\n3x=-9\nx=-3\n",
+              "expected": "x+10=1\nx=-9\nx=-9\n"
+            },
+            {
+              "problem": "7x-18=6x-19",
+              "output": "3x-18=-19\nx-\nx=-9\n",
+              "expected": "x-18=-19\nx=-1\nx=-1\n"
+            },
+            {
+              "problem": "9x-1=8x+8",
+              "output": "3x-1=8\nx-10\nx=5\n",
+              "expected": "x-1=8\nx=9\nx=9\n"
+            },
+            {
+              "problem": "8x-20=7x-29",
+              "output": "3x-20=-29\n3x=-9\nx=-3\n",
+              "expected": "x-20=-29\nx=-9\nx=-9\n"
+            }
+          ]
+        },
+        "test": {
+          "perplexity": 1.527809908475523,
+          "answer_accuracy": 0.872,
+          "all_lines_valid": 0.858,
+          "failures": [
+            {
+              "problem": "5x-9=4x-12",
+              "output": "3x-9=-12\n3x=-3\nx=-1\n",
+              "expected": "x-9=-12\nx=-3\nx=-3\n"
+            },
+            {
+              "problem": "9x-4=8x-13",
+              "output": "3x-4=-13\n3x=-9\nx=-3\n",
+              "expected": "x-4=-13\nx=-9\nx=-9\n"
+            },
+            {
+              "problem": "7x-2=6x+3",
+              "output": "3x-2=3\n3x=6\nx=2\n",
+              "expected": "x-2=3\nx=5\nx=5\n"
+            },
+            {
+              "problem": "8x+3=7x+11",
+              "output": "3x+3=11\n3x=8\nx=4\n",
+              "expected": "x+3=11\nx=8\nx=8\n"
+            },
+            {
+              "problem": "7x-18=6x-11",
+              "output": "3x-18=-11\n3x=7\nx=3\n",
+              "expected": "x-18=-11\nx=7\nx=7\n"
+            }
+          ]
+        },
+        "harder": {
+          "perplexity": 496.13148978939597,
+          "answer_accuracy": 0.03,
+          "all_lines_valid": 0.002,
+          "failures": [
+            {
+              "problem": "10x+8=7x+38",
+              "output": "2x+8=3\n2x=-10\nx=-5\n",
+              "expected": "3x+8=38\n3x=30\nx=10\n"
+            },
+            {
+              "problem": "13x-28=2x-72",
+              "output": "2x-2=-74\n2x=-6\nx=-3\n",
+              "expected": "11x-28=-72\n11x=-44\nx=-4\n"
+            },
+            {
+              "problem": "15x+39=2x+91",
+              "output": "3x+3=29\n3x=15\nx=5\n",
+              "expected": "13x+39=91\n13x=52\nx=4\n"
+            },
+            {
+              "problem": "15x-33=7x-145",
+              "output": "2x=2\nx=1\n",
+              "expected": "8x-33=-145\n8x=-112\nx=-14\n"
+            },
+            {
+              "problem": "12x+34=9x+13",
+              "output": "2=11\nx+3\nx=-2\n",
+              "expected": "3x+34=13\n3x=-21\nx=-7\n"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 1,
+        "parameters": 605952,
+        "vocab": 37,
+        "train_seconds": 230,
+        "loss_every_500": [
+          3.642,
+          0.586,
+          0.5004,
+          0.4735,
+          0.4503,
+          0.4333,
+          0.4125,
+          0.4331,
+          0.4144
+        ],
+        "valid": {
+          "perplexity": 1.5367782590153014,
+          "answer_accuracy": 0.84,
+          "all_lines_valid": 0.818,
+          "failures": [
+            {
+              "problem": "5x-13=4x-17",
+              "output": "2x-13=-17\n2x=-4\nx=-2\n",
+              "expected": "x-13=-17\nx=-4\nx=-4\n"
+            },
+            {
+              "problem": "7x-18=6x-19",
+              "output": "2x-18=-19\n2x=0\nx=0\n",
+              "expected": "x-18=-19\nx=-1\nx=-1\n"
+            },
+            {
+              "problem": "9x-1=8x+8",
+              "output": "2x-1=8\n2x=10\nx=5\n",
+              "expected": "x-1=8\nx=9\nx=9\n"
+            },
+            {
+              "problem": "8x-15=7x-19",
+              "output": "2x-15=-19\n2x=-4\nx=-2\n",
+              "expected": "x-15=-19\nx=-4\nx=-4\n"
+            },
+            {
+              "problem": "6x+13=5x+15",
+              "output": "2x+13=15\n2x=2\nx=1\n",
+              "expected": "x+13=15\nx=2\nx=2\n"
+            }
+          ]
+        },
+        "test": {
+          "perplexity": 1.5333384911816574,
+          "answer_accuracy": 0.868,
+          "all_lines_valid": 0.86,
+          "failures": [
+            {
+              "problem": "5x-9=4x-12",
+              "output": "2x-9=-12\n2x=-3\nx=-1\n",
+              "expected": "x-9=-12\nx=-3\nx=-3\n"
+            },
+            {
+              "problem": "9x-4=8x-13",
+              "output": "2x-4=-13\n2x=-11\nx=-7\n",
+              "expected": "x-4=-13\nx=-9\nx=-9\n"
+            },
+            {
+              "problem": "7x-2=6x+3",
+              "output": "2x-2=3\n2x=3\nx=1\n",
+              "expected": "x-2=3\nx=5\nx=5\n"
+            },
+            {
+              "problem": "8x+3=7x+11",
+              "output": "2x+3=11\n2x=8\nx=4\n",
+              "expected": "x+3=11\nx=8\nx=8\n"
+            },
+            {
+              "problem": "7x-18=6x-11",
+              "output": "2x-18=-11\n2x=7\nx=1\n",
+              "expected": "x-18=-11\nx=7\nx=7\n"
+            }
+          ]
+        },
+        "harder": {
+          "perplexity": 457.54336098110673,
+          "answer_accuracy": 0.034,
+          "all_lines_valid": 0.002,
+          "failures": [
+            {
+              "problem": "10x+8=7x+38",
+              "output": "2x+10=38\n2x=10\nx=5\n",
+              "expected": "3x+8=38\n3x=30\nx=10\n"
+            },
+            {
+              "problem": "13x-28=2x-72",
+              "output": "12\n1x=10\nx=5\n",
+              "expected": "11x-28=-72\n11x=-44\nx=-4\n"
+            },
+            {
+              "problem": "15x+39=2x+91",
+              "output": "2x-19=9\n2x=16\nx=8\n",
+              "expected": "13x+39=91\n13x=52\nx=4\n"
+            },
+            {
+              "problem": "15x-33=7x-145",
+              "output": "2x=-8\nx=-4\n",
+              "expected": "8x-33=-145\n8x=-112\nx=-14\n"
+            },
+            {
+              "problem": "12x+34=9x+13",
+              "output": "11=1\n2x=2\nx=1\n",
+              "expected": "3x+34=13\n3x=-21\nx=-7\n"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 2,
+        "parameters": 605952,
+        "vocab": 37,
+        "train_seconds": 217,
+        "loss_every_500": [
+          3.6175,
+          0.6156,
+          0.5009,
+          0.4769,
+          0.4395,
+          0.4285,
+          0.42,
+          0.4174,
+          0.4073
+        ],
+        "valid": {
+          "perplexity": 1.53265053940754,
+          "answer_accuracy": 0.832,
+          "all_lines_valid": 0.818,
+          "failures": [
+            {
+              "problem": "5x-13=4x-17",
+              "output": "3x-13=-17\n3x=-6\nx=-2\n",
+              "expected": "x-13=-17\nx=-4\nx=-4\n"
+            },
+            {
+              "problem": "8x+10=7x+1",
+              "output": "3x+10=1\n3x=-9\nx=-3\n",
+              "expected": "x+10=1\nx=-9\nx=-9\n"
+            },
+            {
+              "problem": "7x-18=6x-19",
+              "output": "3x-18=-19\n3x=3\nx=1\n",
+              "expected": "x-18=-19\nx=-1\nx=-1\n"
+            },
+            {
+              "problem": "9x-1=8x+8",
+              "output": "2x-1=8\nx=7\n",
+              "expected": "x-1=8\nx=9\nx=9\n"
+            },
+            {
+              "problem": "8x-20=7x-29",
+              "output": "3x-20=-29\n3x=-9\nx=-3\n",
+              "expected": "x-20=-29\nx=-9\nx=-9\n"
+            }
+          ]
+        },
+        "test": {
+          "perplexity": 1.530184940743819,
+          "answer_accuracy": 0.87,
+          "all_lines_valid": 0.856,
+          "failures": [
+            {
+              "problem": "5x-9=4x-12",
+              "output": "3x-9=-12\n3x=-3\nx=-1\n",
+              "expected": "x-9=-12\nx=-3\nx=-3\n"
+            },
+            {
+              "problem": "9x-4=8x-13",
+              "output": "2x-4=-13\nx=-1\n",
+              "expected": "x-4=-13\nx=-9\nx=-9\n"
+            },
+            {
+              "problem": "7x-2=6x+3",
+              "output": "3x-2=3\nx=3\n",
+              "expected": "x-2=3\nx=5\nx=5\n"
+            },
+            {
+              "problem": "8x+3=7x+11",
+              "output": "2x+3=11\n2x=8\nx=4\n",
+              "expected": "x+3=11\nx=8\nx=8\n"
+            },
+            {
+              "problem": "7x-18=6x-11",
+              "output": "3x-18=-11\n3x=3\nx=1\n",
+              "expected": "x-18=-11\nx=7\nx=7\n"
+            }
+          ]
+        },
+        "harder": {
+          "perplexity": 569.9842399539059,
+          "answer_accuracy": 0.024,
+          "all_lines_valid": 0.006,
+          "failures": [
+            {
+              "problem": "10x+8=7x+38",
+              "output": "2x+18=38\n2x=2\nx=1\n",
+              "expected": "3x+8=38\n3x=30\nx=10\n"
+            },
+            {
+              "problem": "13x-28=2x-72",
+              "output": "2x=0\nx=5\n",
+              "expected": "11x-28=-72\n11x=-44\nx=-4\n"
+            },
+            {
+              "problem": "15x+39=2x+91",
+              "output": "2x=6\nx=6\n",
+              "expected": "13x+39=91\n13x=52\nx=4\n"
+            },
+            {
+              "problem": "15x-33=7x-145",
+              "output": "2x=6\nx=3\n",
+              "expected": "8x-33=-145\n8x=-112\nx=-14\n"
+            },
+            {
+              "problem": "12x+34=9x+13",
+              "output": "2x=11\n2x=12\nx=4\n",
+              "expected": "3x+34=13\n3x=-21\nx=-7\n"
+            }
+          ]
+        }
+      }
+    ],
+    "answer_only": [
+      {
+        "seed": 0,
+        "parameters": 605056,
+        "vocab": 30,
+        "train_seconds": 147,
+        "loss_every_500": [
+          3.381,
+          1.1454,
+          1.0694,
+          1.0281,
+          0.9879,
+          0.9712,
+          0.8889,
+          0.9238,
+          0.9149
+        ],
+        "valid": {
+          "perplexity": 2.46888514805463,
+          "answer_accuracy": 0.006,
+          "all_lines_valid": 0.0,
+          "failures": [
+            {
+              "problem": "5x-13=4x-17",
+              "output": "",
+              "expected": "x=-4\n"
+            },
+            {
+              "problem": "8x+5=4x+29",
+              "output": "",
+              "expected": "x=6\n"
+            },
+            {
+              "problem": "8x+10=7x+1",
+              "output": "",
+              "expected": "x=-9\n"
+            },
+            {
+              "problem": "8x+4=x+32",
+              "output": "",
+              "expected": "x=4\n"
+            },
+            {
+              "problem": "7x+1=2x+11",
+              "output": "",
+              "expected": "x=2\n"
+            }
+          ]
+        },
+        "test": {
+          "perplexity": 2.4831128066004577,
+          "answer_accuracy": 0.006,
+          "all_lines_valid": 0.0,
+          "failures": [
+            {
+              "problem": "7x-14=4x-32",
+              "output": "",
+              "expected": "x=-6\n"
+            },
+            {
+              "problem": "7x+20=5x+36",
+              "output": "",
+              "expected": "x=8\n"
+            },
+            {
+              "problem": "7x=4x+6",
+              "output": "",
+              "expected": "x=2\n"
+            },
+            {
+              "problem": "9x-14=x+10",
+              "output": "4\nx=6\n",
+              "expected": "x=3\n"
+            },
+            {
+              "problem": "6x-17=2x-9",
+              "output": "",
+              "expected": "x=2\n"
+            }
+          ]
+        },
+        "harder": {
+          "perplexity": 1242.7530512063045,
+          "answer_accuracy": 0.004,
+          "all_lines_valid": 0.0,
+          "failures": [
+            {
+              "problem": "10x+8=7x+38",
+              "output": "9\nx=9\n",
+              "expected": "x=10\n"
+            },
+            {
+              "problem": "13x-28=2x-72",
+              "output": "",
+              "expected": "x=-4\n"
+            },
+            {
+              "problem": "15x+39=2x+91",
+              "output": "",
+              "expected": "x=4\n"
+            },
+            {
+              "problem": "15x-33=7x-145",
+              "output": "",
+              "expected": "x=-14\n"
+            },
+            {
+              "problem": "12x+34=9x+13",
+              "output": "",
+              "expected": "x=-7\n"
+            }
+          ]
+        }
+      },
+      {
+        "seed": 1,
+        "parameters": 605056,
+        "vocab": 30,
+        "train_seconds": 156,
+        "loss_every_500": [
+          3.4679,
+          1.1136,
+          1.0712,
+          0.9997,
+          0.9455,
+          0.9206,
+          0.9086,
+          0.8999,
+          0.8689
+        ],
+        "valid": {
+          "perplexity": 2.462442499333616,
+          "answer_accuracy": 0.02,
+          "all_lines_valid": 0.002,
+          "failures": [
+            {
+              "problem": "9x+15=x+47",
+              "output": "",
+              "expected": "x=4\n"
+            },
+            {
+              "problem": "5x-13=4x-17",
+              "output": "",
+              "expected": "x=-4\n"
+            },
+            {
+              "problem": "8x+5=4x+29",
+              "output": "2\nx=3\n",
+              "expected": "x=6\n"
+            },
+            {
+              "problem": "8x+10=7x+1",
+              "output": "\nx=-2\n",
+              "expected": "x=-9\n"
+            },
+            {
+              "problem": "8x+4=x+32",
+              "output": "",
+              "expected": "x=4\n"
+            }
+          ]
+        },
+        "test": {
+          "perplexity": 2.477417600987786,
+          "answer_accuracy": 0.044,
+          "all_lines_valid": 0.002,
+          "failures": [
+            {
+              "problem": "7x-14=4x-32",
+              "output": "",
+              "expected": "x=-6\n"
+            },
+            {
+              "problem": "7x+20=5x+36",
+              "output": "",
+              "expected": "x=8\n"
+            },
+            {
+              "problem": "7x=4x+6",
+              "output": "",
+              "expected": "x=2\n"
+            },
+            {
+              "problem": "9x-14=x+10",
+              "output": "",
+              "expected": "x=3\n"
+            },
+            {
+              "problem": "9x+4=2x-3",
+              "output": "",
+              "expected": "x=-1\n"
+            }
+          ]
+        },
+        "harder": {
+          "perplexity": 755.2483118793416,
+          "answer_accuracy": 0.004,
+          "all_lines_valid": 0.0,
+          "failures": [
+            {
+              "problem": "10x+8=7x+38",
+              "output": "9\nx=9\n9\n9\n9\n9\n9\n9\n9\n9\n9\n",
+              "expected": "x=10\n"
+            },
+            {
+              "problem": "13x-28=2x-72",
+              "output": "",
+              "expected": "x=-4\n"
+            },
+            {
+              "problem": "15x+39=2x+91",
+              "output": "",
+              "expected": "x=4\n"
+            },
+            {
+              "problem": "15x-33=7x-145",
+              "output": "",
+              "expected": "x=-14\n"
+            },
+            {
+              "problem": "12x+34=9x+13",
+              "output": "",
+              "expected": "x=-7\n"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "note": "INVALID, kept as a record: BPE merged tokens across the newline that ends the prompt, so prompts were tokenised unlike training text. answer_only stopped after 1 seed.",
+  "with_steps_test_accuracy_by_a_minus_c": [
+    {
+      "seed": 0,
+      "difference_1": 0.14666666666666667,
+      "n1": 75,
+      "difference_above_1": 1.0,
+      "n2": 425
+    },
+    {
+      "seed": 1,
+      "difference_1": 0.12,
+      "n1": 75,
+      "difference_above_1": 1.0,
+      "n2": 425
+    },
+    {
+      "seed": 2,
+      "difference_1": 0.16,
+      "n1": 75,
+      "difference_above_1": 0.9952941176470588,
+      "n2": 425
+    }
+  ]
+}

@@ -39,7 +39,10 @@ def build(checklist: str, status: dict[str, dict[str, str]]) -> str:
             elif reason := status["not_applicable"].get(item):
                 mark, note = "n/a", reason
             else:
-                mark, note = " ", f"planned: {status['planned'].get(item, default)}"
+                phase_note = status["planned"].get(item, default)
+                if phase_note in ("P0", "P1", "P2", "P3", "P4"):
+                    phase_note = f"{phase_note} phase passed, still open"
+                mark, note = " ", f"planned: {phase_note}"
             counts[mark] += 1
             lines.append(f"- [{mark}] {item} | {note}")
 

@@ -1,10 +1,13 @@
 """Byte-pair encoding from scratch.
 
-Digits are never merged, so the model always sees a number digit by digit.
+Digits are never merged, so the model always sees a number digit by digit. A token may end
+a line but never continues past it: otherwise a prompt ending in a newline is tokenised
+differently from the same text inside a training document.
 """
 
 from collections import Counter
 from dataclasses import dataclass
+from itertools import pairwise
 
 END = "<end>"
 
@@ -44,12 +47,14 @@ class Tokenizer:
         for _ in range(merges):
             pairs: Counter[tuple[int, int]] = Counter()
             for ids, n in encoded:
-                for pair in zip(ids, ids[1:], strict=False):
+                for pair in pairwise(ids):
                     pairs[pair] += n
             allowed = [
                 (count, pair)
                 for pair, count in pairs.items()
-                if count > 1 and not any(ch.isdigit() for i in pair for ch in pieces[i])
+                if count > 1
+                and not pieces[pair[0]].endswith("\n")
+                and not any(ch.isdigit() for i in pair for ch in pieces[i])
             ]
             if not allowed:
                 break

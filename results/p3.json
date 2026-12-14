@@ -1,0 +1,61 @@
+{
+  "config": {
+    "sizes": [
+      64,
+      128,
+      64,
+      10
+    ],
+    "epochs": 15,
+    "batch": 64,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "lr": {
+      "sgd_momentum": 0.05,
+      "adam": 0.003,
+      "adamw": 0.003
+    },
+    "data": "sklearn load_digits"
+  },
+  "code_revision": "b9ee19d",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "sgd_momentum": {
+      "test_accuracy_mean": 0.9711111111111113,
+      "test_accuracy_sd": 0.005443310539518175,
+      "max_loss_difference_from_torch": 2.55351295663786e-15,
+      "seconds_per_run": {
+        "numpy": 0.2174228290000201,
+        "torch": 0.5674175819999846
+      }
+    },
+    "adam": {
+      "test_accuracy_mean": 0.9764444444444444,
+      "test_accuracy_sd": 0.003718489006818091,
+      "max_loss_difference_from_torch": 1.4432899320127035e-15,
+      "seconds_per_run": {
+        "numpy": 0.33695778900003004,
+        "torch": 0.4098838571999977
+      }
+    },
+    "adamw": {
+      "test_accuracy_mean": 0.9773333333333334,
+      "test_accuracy_sd": 0.004554200340426469,
+      "max_loss_difference_from_torch": 1.3322676295501878e-15,
+      "seconds_per_run": {
+        "numpy": 0.30440783439999,
+        "torch": 0.3972069704000205
+      }
+    }
+  }
+}

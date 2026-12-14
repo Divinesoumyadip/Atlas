@@ -51,11 +51,13 @@ class Block(nn.Module):
         scores = q @ k.transpose(-1, -2) / math.sqrt(w // self.heads)
         scores = scores.masked_fill(~self.mask[:t, :t], float("-inf"))  # no looking ahead
         mixed = scores.softmax(dim=-1) @ v
-        return self.out(mixed.transpose(1, 2).reshape(b, t, w))
+        out: Tensor = self.out(mixed.transpose(1, 2).reshape(b, t, w))
+        return out
 
     def forward(self, x: Tensor) -> Tensor:
         x = x + self.attend(self.norm1(x))
-        return x + self.ffn(self.norm2(x))
+        out: Tensor = x + self.ffn(self.norm2(x))
+        return out
 
 
 class GPT(nn.Module):

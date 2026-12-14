@@ -38,8 +38,10 @@ def main() -> None:
             if "--time-only" in sys.argv:
                 start = time.perf_counter()
                 train(model, encoded, Settings(steps=50, warmup=10), seed)
-                print(f"{(time.perf_counter() - start) / 50:.3f} s/step, "
-                      f"{model.parameter_count()} parameters, vocab {tokenizer.size}")
+                print(
+                    f"{(time.perf_counter() - start) / 50:.3f} s/step, "
+                    f"{model.parameter_count()} parameters, vocab {tokenizer.size}"
+                )
                 return
             start = time.perf_counter()
             losses = train(model, encoded, settings, seed)
@@ -54,12 +56,22 @@ def main() -> None:
                 run[name] = evaluate(model, tokenizer, data[name], steps)
             save(ROOT / "data" / "models" / f"{variant}-{seed}.pt", model, tokenizer)
             results[variant].append(run)
-            print(variant, json.dumps({k: v for k, v in run.items() if k != "loss_every_500"}),
-                  flush=True)
+            print(
+                variant,
+                json.dumps({k: v for k, v in run.items() if k != "loss_every_500"}),
+                flush=True,
+            )
             record(
                 "p4",
-                {"seeds": SEEDS, "data_seed": DATA_SEED, "train": TRAIN, "test": TEST,
-                 "merges": MERGES, **SHAPE, **vars(settings)},
+                {
+                    "seeds": SEEDS,
+                    "data_seed": DATA_SEED,
+                    "train": TRAIN,
+                    "test": TEST,
+                    "merges": MERGES,
+                    **SHAPE,
+                    **vars(settings),
+                },
                 results,
             )
 

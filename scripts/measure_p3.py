@@ -19,11 +19,15 @@ from record import record
 SIZES = [64, 128, 64, 10]
 EPOCHS, BATCH, SEEDS = 15, 64, [0, 1, 2, 3, 4]
 OPTIMIZERS = {"sgd_momentum": 0.05, "adam": 0.003, "adamw": 0.003}
+Run = tuple[list[float], list[Array]]
 
 
 def data(seed: int) -> list[np.ndarray]:
     x, y = load_digits(return_X_y=True)
-    return train_test_split(x / 16.0, y, test_size=0.25, random_state=seed, stratify=y)
+    parts: list[np.ndarray] = train_test_split(
+        x / 16.0, y, test_size=0.25, random_state=seed, stratify=y
+    )
+    return parts
 
 
 def batches(n: int, seed: int) -> list[np.ndarray]:
@@ -51,7 +55,7 @@ def theirs(name: str, params: list[torch.Tensor]) -> torch.optim.Optimizer:
     return torch.optim.AdamW(params, lr, weight_decay=0.01)
 
 
-def train_numpy(name: str, weights: list[Array], x: Array, y: np.ndarray, seed: int):
+def train_numpy(name: str, weights: list[Array], x: Array, y: np.ndarray, seed: int) -> Run:
     params = [Tensor(w.copy()) for w in weights]
     opt = ours(name, params)
     losses = []
@@ -72,7 +76,7 @@ def torch_forward(params: list[torch.Tensor], x: torch.Tensor) -> torch.Tensor:
     return x
 
 
-def train_torch(name: str, weights: list[Array], x: Array, y: np.ndarray, seed: int):
+def train_torch(name: str, weights: list[Array], x: Array, y: np.ndarray, seed: int) -> Run:
     params = [torch.tensor(w, requires_grad=True) for w in weights]  # float64, like ours
     opt = theirs(name, params)
     tx, ty = torch.from_numpy(x), torch.from_numpy(y)
@@ -112,8 +116,14 @@ def main() -> None:
         print(name, result[name])
     record(
         "p3",
-        {"sizes": SIZES, "epochs": EPOCHS, "batch": BATCH, "seeds": SEEDS, "lr": OPTIMIZERS,
-         "data": "sklearn load_digits"},
+        {
+            "sizes": SIZES,
+            "epochs": EPOCHS,
+            "batch": BATCH,
+            "seeds": SEEDS,
+            "lr": OPTIMIZERS,
+            "data": "sklearn load_digits",
+        },
         result,
     )
 
