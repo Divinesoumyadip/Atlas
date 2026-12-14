@@ -146,7 +146,27 @@
     "Kernel methods": "src/atlas/classical/structure.py, tests/test_classical.py, results/s3.json",
     "Causal ML, uplift modelling": "src/atlas/classical/inference.py, tests/test_classical.py, results/s3.json",
     "Online and active learning": "src/atlas/classical/online.py, tests/test_classical.py, results/s3.json",
-    "AutoML": "src/atlas/classical/tabular.py, tests/test_classical.py, results/s3.json"
+    "AutoML": "src/atlas/classical/tabular.py, tests/test_classical.py, results/s3.json",
+    "MLP on MNIST": "src/atlas/deep/models.py, tests/test_deep.py, results/s4.json",
+    "Batch norm, layer norm": "src/atlas/deep/models.py, tests/test_deep.py, results/s4.json",
+    "Dropout, weight decay": "src/atlas/deep/models.py, tests/test_deep.py, results/s4.json",
+    "CNNs, ResNet": "src/atlas/deep/models.py, tests/test_deep.py, results/s4.json",
+    "RNN, LSTM, GRU": "src/atlas/deep/models.py, tests/test_deep.py, results/s4.json",
+    "Data augmentation": "src/atlas/deep/data.py, tests/test_deep.py, results/s4.json",
+    "Transfer learning": "src/atlas/deep/representation.py, tests/test_deep.py, results/s4.json",
+    "Mixed precision": "src/atlas/deep/models.py, tests/test_deep.py, results/s4.json",
+    "Vision transformers": "src/atlas/deep/models.py, tests/test_deep.py, results/s4.json",
+    "Autoencoders, VAEs": "src/atlas/deep/representation.py, tests/test_deep.py, results/s4.json",
+    "Distributed training basics": "src/atlas/deep/distributed.py, tests/test_deep.py, results/s4.json",
+    "PyTorch, JAX, TensorFlow": "src/atlas/deep/frameworks.py, tests/test_deep.py, results/s4.json",
+    "Experiment tracking": "src/atlas/deep/tracking.py, tests/test_deep.py, results/s4.json",
+    "Self-supervised learning, contrastive learning": "src/atlas/deep/representation.py, tests/test_deep.py, results/s4.json",
+    "Optimization theory for deep nets": "src/atlas/deep/theory.py, tests/test_deep.py, results/s4.json",
+    "Scaling behaviour": "src/atlas/deep/theory.py, tests/test_deep.py, results/s4.json",
+    "Generalization theory": "src/atlas/deep/theory.py, tests/test_deep.py, results/s4.json",
+    "Representation learning": "src/atlas/deep/representation.py, tests/test_deep.py, results/s4.json",
+    "Neural tangent kernel, loss landscapes": "src/atlas/deep/theory.py, tests/test_deep.py, results/s4.json",
+    "Efficient architectures: sparse, MoE, state-space models": "src/atlas/deep/models.py, tests/test_deep.py, results/s4.json"
   },
   "not_applicable": {
     "Sales, negotiation": "ATLAS has no sales activity, and a document written only to tick this would not exercise the skill.",
@@ -155,7 +175,8 @@
     "Sustainable pace, sleep, health": "This is a personal habit that a repository cannot show.",
     "Paper at a top venue": "Acceptance is decided by outside reviewers, so the project cannot promise it.",
     "Dashboards: Power BI, Tableau": "Both are proprietary desktop or hosted products not available here; analytics/report.py makes the class report instead.",
-    "Data warehouses: Snowflake, BigQuery": "Both need paid cloud accounts; warehouse/star.py runs the same star schema in DuckDB."
+    "Data warehouses: Snowflake, BigQuery": "Both need paid cloud accounts; warehouse/star.py runs the same star schema in DuckDB.",
+    "Custom CUDA kernels": "There is no GPU here, so a CUDA kernel cannot be compiled, run or timed."
   },
   "planned": {
     "Hardware: CPU, RAM, storage, GPU": "P10",

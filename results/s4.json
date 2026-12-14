@@ -1,0 +1,166 @@
+{
+  "config": {
+    "seed": 0,
+    "data": "mnist 10k (npm mnist 1.1.0)"
+  },
+  "code_revision": "f15122b",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "train": 8000,
+    "test": 2000,
+    "mlp": 0.9290000200271606,
+    "norms": {
+      "batch": 0.9490000009536743,
+      "layer": 0.940500020980835
+    },
+    "regularisation_on_1000_images": {
+      "none": {
+        "train": 1.0,
+        "test": 0.8794999718666077
+      },
+      "dropout": {
+        "train": 1.0,
+        "test": 0.8834999799728394
+      },
+      "weight_decay": {
+        "train": 1.0,
+        "test": 0.8840000033378601
+      }
+    },
+    "resnet": {
+      "accuracy": 0.9380000233650208,
+      "seconds": 4.355889484000045
+    },
+    "rnn": {
+      "accuracy": 0.765500009059906,
+      "seconds": 1.8432730360000278
+    },
+    "lstm": {
+      "accuracy": 0.9100000262260437,
+      "seconds": 2.0075284470001407
+    },
+    "gru": {
+      "accuracy": 0.9004999995231628,
+      "seconds": 4.698308703000066
+    },
+    "vision_transformer": {
+      "accuracy": 0.9014999866485596,
+      "seconds": 5.627786703000083
+    },
+    "mixture_of_experts": {
+      "accuracy": 0.9304999709129333,
+      "seconds": 1.4951060149999194
+    },
+    "state_space": {
+      "accuracy": 0.7705000042915344,
+      "seconds": 1.787153938000074
+    },
+    "augmentation_on_1000": {
+      "plain": 0.8794999718666077,
+      "shifted_copies_same_steps": 0.8989999890327454
+    },
+    "transfer_100_images_of_new_digits": {
+      "frozen_pretrained": 0.630094051361084,
+      "frozen_random": 0.5715778470039368,
+      "from_scratch": 0.8568443059921265
+    },
+    "mixed_precision": {
+      "float32": {
+        "seconds": 0.7862992349998876,
+        "accuracy": 0.9300000071525574
+      },
+      "bfloat16": {
+        "seconds": 0.7916828549998627,
+        "accuracy": 0.9279999732971191
+      }
+    },
+    "autoencoder": {
+      "error_first_epoch": 56.94858740234375,
+      "error_last_epoch": 18.12110800933838
+    },
+    "vae": {
+      "error_first_epoch": 58.49680224609375,
+      "error_last_epoch": 26.001697570800783
+    },
+    "linear_probe_200_labels": {
+      "raw_pixels": 0.7979999780654907,
+      "self_supervised": 0.7935000061988831,
+      "untrained": 0.5640000104904175
+    },
+    "optimisation_steps_by_condition_number": {
+      "1": 1,
+      "10": 71,
+      "100": 709
+    },
+    "scaling": {
+      "sizes": [
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "test_error": [
+        0.18150001764297485,
+        0.15049999952316284,
+        0.11900001764297485,
+        0.08950001001358032,
+        0.07950001955032349,
+        0.07099997997283936
+      ],
+      "exponent": -0.28410305580766826
+    },
+    "generalisation": {
+      "true_labels": {
+        "train": 1.0,
+        "test": 0.8500000238418579
+      },
+      "random_labels": {
+        "train": 1.0,
+        "test": 0.09600000083446503
+      }
+    },
+    "ntk_variation_across_seeds_by_width": {
+      "16": 0.46630770157079154,
+      "256": 0.061195281564402286,
+      "2048": 0.024797481529098244
+    },
+    "loss_along_random_direction": [
+      0.5735778212547302,
+      0.3276294469833374,
+      0.23307810723781586,
+      0.28290751576423645,
+      0.8322409987449646
+    ],
+    "accuracy_after_pruning": {
+      "0.5": 0.9085000157356262,
+      "0.9": 0.38749998807907104,
+      "0.98": 0.21449999511241913
+    },
+    "distributed_2_processes_max_weight_gap": 4.470348358154297e-08,
+    "frameworks": {
+      "final_loss": {
+        "torch": 1.1758126020431519,
+        "jax": 1.175812840461731,
+        "tensorflow": 1.1758127212524414
+      },
+      "largest_gap": 1.6689300537109375e-06
+    },
+    "runs_missing_provenance": {
+      "p0": [
+        "code_revision"
+      ],
+      "p1": [
+        "code_revision",
+        "versions",
+        "metrics"
+      ]
+    }
+  }
+}

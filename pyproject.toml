@@ -36,6 +36,7 @@ skills = [
     "dagster>=1.13.33",
     "dbt-duckdb>=1.11.1",
     "duckdb>=2.0.1",
+    "jax[cpu]>=0.12.1",
     "lightgbm>=4.7.0",
     "lime>=0.2.0.1",
     "matplotlib>=3.11.2",
@@ -46,6 +47,8 @@ skills = [
     "seaborn>=0.13.2",
     "shap>=0.54.1",
     "statsmodels>=0.15.0",
+    "tensorflow>=2.22.0",
+    "tensorflow-cpu>=2.22.0",
     "umap-learn>=0.6.0",
     "xgboost-cpu>=3.4.1",
 ]
@@ -76,8 +79,8 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 strict = true
 files = ["src", "scripts"]
 mypy_path = "scripts"
-untyped_calls_exclude = ["torch", "sklearn", "lime", "shap", "statsmodels", "umap", "catboost"]
+untyped_calls_exclude = ["torch", "sklearn", "lime", "shap", "statsmodels", "umap", "catboost", "tensorflow", "jax"]
 
 [[tool.mypy.overrides]]
-module = ["sklearn.*", "catboost.*", "lightgbm.*", "lime.*", "shap.*", "umap.*", "statsmodels.*", "xgboost.*", "pyspark.*"]
+module = ["sklearn.*", "catboost.*", "lightgbm.*", "lime.*", "shap.*", "umap.*", "statsmodels.*", "xgboost.*", "pyspark.*", "tensorflow.*", "jax.*"]
 ignore_missing_imports = true
