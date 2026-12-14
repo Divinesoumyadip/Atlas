@@ -2,57 +2,137 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ATLAS algebra</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14213d" />
+    <meta name="description" content="ATLAS marks your algebra working line by line and answers questions from your own textbook." />
+    <title>ATLAS: algebra tutor</title>
   </head>
   <body>
-    <header>
-      <p class="brand">ATLAS</p>
-      <nav><a href="#practise">Practise</a><a href="#book">Ask the book</a><a href="#teacher">Teacher</a></nav>
+    <header class="top">
+      <p class="brand"><span class="mark" aria-hidden="true">x</span><span>ATLAS</span></p>
+      <button id="who" class="chip-user" type="button" hidden aria-label="Change student code"></button>
     </header>
+
+    <nav class="tabs" aria-label="Sections">
+      <a href="#practise" data-tab="practise">Practise</a>
+      <a href="#book" data-tab="book">Ask the book</a>
+      <a href="#teacher" data-tab="teacher">Teacher</a>
+    </nav>
+
     <main>
-      <section id="practise">
-        <h1>Check your working</h1>
-        <form id="work">
-          <label>Your student code <input id="student" pattern="[a-z0-9]{4,16}" required autocomplete="off" placeholder="for example k7m2x9" /></label>
-          <button type="button" id="next" class="plain">Give me a question</button>
-          <div class="page">
-            <p id="question" class="question" aria-live="polite">Ask for a question to begin.</p>
-            <label for="lines" class="hidden">Your working, one step on each line</label>
-            <textarea id="lines" rows="5" placeholder="One step on each line" spellcheck="false" required></textarea>
-            <ol id="marks" aria-live="polite"></ol>
+      <!-- PRACTISE -->
+      <section id="practise" class="view" aria-labelledby="h-practise">
+        <h1 id="h-practise" class="hidden">Practise</h1>
+
+        <div id="welcome" class="card welcome">
+          <h2>Show your working. Get it marked line by line.</h2>
+          <p>ATLAS ticks every correct line, points to the first mistake and tells you what kind it was. Pick a student code to save your progress. Never use your name.</p>
+          <form id="start">
+            <label for="student">Student code</label>
+            <div class="inline">
+              <input id="student" title="Use 4 to 16 letters or digits, like kj2026" pattern="[a-z0-9]{4,16}" required autocomplete="off" autocapitalize="none" placeholder="like kj2026" />
+              <button class="primary">Start</button>
+            </div>
+            <p class="help">4 to 16 letters or digits. Keep it, it brings your progress back.</p>
+            <p id="start-note" class="help err" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div id="workspace" hidden>
+          <div id="skills" class="skills card" aria-label="How well you know each skill"></div>
+
+          <div class="card question-card">
+            <div class="q-top">
+              <span id="skill-badge" class="badge"></span>
+              <button id="next" type="button" class="ghost">New question</button>
+            </div>
+            <p class="q-label">Solve for x</p>
+            <p id="question" class="question" aria-live="polite"></p>
           </div>
-          <label class="file">Or read it from a picture <input id="photo" type="file" accept="image/png,image/jpeg" /></label>
-          <button id="check">Check my working</button>
-        </form>
-        <p id="note" class="tutor" aria-live="polite"></p>
+
+          <div class="card steps-card">
+            <h2 class="small">Your working</h2>
+            <p class="help">One step on each line. Press Enter or tap “Add line” for the next step.</p>
+            <ol id="steps" class="steps"></ol>
+            <div class="row">
+              <button id="add" type="button" class="ghost">Add line</button>
+              <button id="hint" type="button" class="ghost">Give me a hint</button>
+            </div>
+
+            <div id="keys" class="keys" aria-label="Maths keys">
+              <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="x" class="var">x</button><button type="button" data-k="⌫" class="fn" aria-label="Delete">⌫</button>
+              <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="+" class="op">+</button><button type="button" data-k="-" class="op">−</button>
+              <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="*" class="op">×</button><button type="button" data-k="/" class="op">÷</button>
+              <button type="button" data-k="0">0</button><button type="button" data-k="(" class="op">(</button><button type="button" data-k=")" class="op">)</button><button type="button" data-k="=" class="op eq">=</button><button type="button" data-k="↵" class="fn" aria-label="New line">↵</button>
+            </div>
+            <button id="abc" type="button" class="link">Use my phone’s keyboard instead</button>
+
+            <button id="check" type="button" class="primary wide">Check my working</button>
+          </div>
+
+          <div id="result" class="card result" hidden aria-live="polite">
+            <p id="verdict" class="verdict"></p>
+            <p id="note" class="tutor"></p>
+            <div id="hint-source"></div>
+            <button id="again" type="button" class="primary" hidden>Next question</button>
+          </div>
+        </div>
       </section>
-      <section id="book">
-        <h2>Ask the book</h2>
-        <form id="ask">
+
+      <!-- ASK THE BOOK -->
+      <section id="book" class="view" aria-labelledby="h-book" hidden>
+        <h1 id="h-book">Ask the book</h1>
+        <p class="lead">Ask about a method or a word. The answer is a sentence from your textbook, with the page.</p>
+        <form id="ask" class="card">
           <label for="q">Your question</label>
-          <input id="q" maxlength="500" required />
-          <button>Find it in the book</button>
+          <div class="inline">
+            <input id="q" maxlength="500" required placeholder="for example: what is an identity" />
+            <button class="primary">Search</button>
+          </div>
+          <p class="chips" aria-label="Try one of these">
+            <button type="button" class="chip">what is an identity</button>
+            <button type="button" class="chip">moving a term across the equals sign</button>
+            <button type="button" class="chip">expand brackets</button>
+          </p>
         </form>
-        <p id="reply" class="tutor" aria-live="polite"></p>
-        <button id="listen" class="plain" hidden>Read it aloud</button>
-        <p id="listen-note" aria-live="polite"></p>
-        <div id="source"></div>
+        <div id="answer" class="card answer" hidden>
+          <p id="reply" class="tutor" aria-live="polite"></p>
+          <button id="listen" type="button" class="ghost" hidden>Read it aloud</button>
+          <p id="listen-note" class="help" aria-live="polite"></p>
+          <div id="source"></div>
+        </div>
       </section>
-      <section id="teacher">
-        <h2>Who needs help</h2>
-        <form id="token-form">
+
+      <!-- TEACHER -->
+      <section id="teacher" class="view" aria-labelledby="h-teacher" hidden>
+        <h1 id="h-teacher">Who needs help</h1>
+        <p class="lead">Students with the lowest scores come first, with the kind of mistake they make most and a suggested next step.</p>
+        <form id="token-form" class="card">
           <label for="token">Teacher token</label>
-          <input id="token" type="password" required />
-          <button>Show my class</button>
+          <div class="inline">
+            <input id="token" type="password" required autocomplete="off" />
+            <button class="primary">Show my class</button>
+          </div>
+          <p id="teacher-note" class="help" aria-live="polite"></p>
         </form>
-        <p id="teacher-note" aria-live="polite"></p>
-        <table id="class" hidden>
-          <thead><tr><th>Student</th><th>Weakest skill</th><th>Why</th><th>Next step</th></tr></thead>
-          <tbody></tbody>
-        </table>
+        <div id="class" class="class" hidden></div>
+        <details class="card erase">
+          <summary>Delete a student’s data</summary>
+          <form id="erase-form">
+            <label for="erase">Student code</label>
+            <div class="inline">
+              <input id="erase" title="Use 4 to 16 letters or digits, like kj2026" pattern="[a-z0-9]{4,16}" required autocomplete="off" />
+              <button class="danger">Delete</button>
+            </div>
+          </form>
+          <p id="erase-note" class="help" aria-live="polite"></p>
+        </details>
       </section>
     </main>
+
+    <footer>
+      <p>ATLAS never writes its own answers. Every reply is a sentence from the book with its section and page, or it says it cannot find one. Marking is exact arithmetic on your equation, not a guess. Progress is saved against your student code only.</p>
+    </footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

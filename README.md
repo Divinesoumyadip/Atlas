@@ -133,3 +133,7 @@ Everything here uses made-up data or our own book, on 2 CPU cores.
 As checked on 14 December 2026, the web pages of OpenStax Elementary Algebra 2e state
 CC BY-NC-SA 4.0 and forbid ingestion into large language models without written
 permission. Do not add that book to ATLAS without it.
+
+## Website on Netlify (plain JavaScript)
+
+`netlify/` is a JavaScript port of the Python server: the same marking, search and mastery model, with no PyTorch. `npm test` checks it against answers the Python code gives (`scripts/export_netlify.py` writes them). It does not read photos or speak on the server; the page uses the browser's voice. Deploy with `npx netlify-cli deploy --prod` and set `ATLAS_TEACHER_TOKEN` as a secret in Netlify, never in the repo.
