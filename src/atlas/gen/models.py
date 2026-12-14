@@ -8,7 +8,8 @@ from torch.nn import functional as F
 
 
 def digits() -> Tensor:
-    return torch.from_numpy(load_digits().data / 16).float()
+    out: Tensor = torch.from_numpy(load_digits().data / 16).float()
+    return out
 
 
 class VAE(nn.Module):
