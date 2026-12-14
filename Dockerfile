@@ -12,7 +12,7 @@ WORKDIR /app
 RUN pip install --no-cache-dir uv
 COPY pyproject.toml uv.lock README.md ./
 COPY src/ src/
-RUN uv sync --locked --no-dev
+RUN uv sync --locked --no-default-groups
 COPY --from=web /web/dist frontend/dist
 # Build data/current with scripts/build_data.py before building the image.
 COPY data/current/ data/current/

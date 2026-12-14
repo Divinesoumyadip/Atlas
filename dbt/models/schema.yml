@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: skill_accuracy
+    columns:
+      - name: skill
+        data_tests: [unique, not_null]
+      - name: share_correct
+        data_tests: [not_null]

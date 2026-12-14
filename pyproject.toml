@@ -27,7 +27,24 @@ dev = [
     "playwright>=1.66.0",
     "types-pyyaml>=6.0.12.20261206",
     "httpx2>=2.18.1",
+    "pandas-stubs>=3.1.2.261202",
+    "types-openpyxl>=3.1.5.20261204",
+    "types-seaborn>=0.13.2.20261204",
 ]
+skills = [
+    "dagster>=1.13.33",
+    "dbt-duckdb>=1.11.1",
+    "duckdb>=2.0.1",
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "pyspark>=4.3.0",
+    "seaborn>=0.13.2",
+]
+
+[tool.uv]
+default-groups = ["dev", "skills"]
 
 [build-system]
 requires = ["hatchling"]

@@ -1,3 +1,6 @@
+import os
+
+os.environ.setdefault("DAGSTER_DISABLE_TELEMETRY", "1")
 import sys
 from pathlib import Path
 

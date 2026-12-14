@@ -1,0 +1,103 @@
+{
+  "config": {
+    "seed": 0,
+    "students": 500,
+    "data": "simulated"
+  },
+  "code_revision": "7c1fed4",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "cleaning": {
+      "duplicates_dropped": 244,
+      "no_skill_dropped": 490,
+      "times_filled": 693
+    },
+    "outliers": {
+      "precision": 0.984375,
+      "recall": 0.9655172413793104
+    },
+    "eda": {
+      "rows": 23935,
+      "students": 500,
+      "accuracy_by_skill": {
+        "both_sides": 0.595,
+        "expressions": 0.612,
+        "graphs": 0.6,
+        "inequalities": 0.624,
+        "one_side": 0.6,
+        "systems": 0.61
+      },
+      "accuracy_by_level": {
+        "1": 0.758,
+        "2": 0.614,
+        "3": 0.45
+      },
+      "seconds_quantiles": {
+        "0.5": 39.3,
+        "0.95": 102.5,
+        "0.99": 463.0
+      }
+    },
+    "ab_test": {
+      "students_per_group_for_5_points": 1468,
+      "false_positive_rate": 0.05,
+      "power": 0.791
+    },
+    "spreadsheet_rows": 2258,
+    "warehouse_weakest": [
+      "both_sides",
+      0.59472049689441
+    ],
+    "dbt": {
+      "success": true,
+      "models_and_tests": 4
+    },
+    "lake": {
+      "version_1_rows": 1000,
+      "latest_rows": 23935
+    },
+    "spark": {
+      "seconds_including_startup": 15.804085391000001,
+      "rows": 23935
+    },
+    "stream": {
+      "events": 5000,
+      "sent_per_second": 40090.13834633502,
+      "read_per_second": 309584.7181056097,
+      "replayed_after_restart": 0
+    },
+    "dagster": {
+      "success": true,
+      "checks_passed": true
+    },
+    "curation": {
+      "documents": 2000,
+      "kept_after_near_dedup_at_0.8": 1938,
+      "test_items_found_in_training": 0
+    },
+    "annotation": {
+      "kappa": -0.19999999999999998,
+      "to_adjudicate": 4
+    },
+    "benchmark": {
+      "cases": 500,
+      "sha256_12": "f64e2cb7984f",
+      "atlas_checker": 1.0,
+      "always_right_baseline": 0.308
+    },
+    "governance": {
+      "undeclared_columns": [],
+      "rows_removed_keeping_10_each": 50,
+      "analyst_fields": [
+        "skill",
+        "correct",
+        "id"
+      ]
+    }
+  }
+}

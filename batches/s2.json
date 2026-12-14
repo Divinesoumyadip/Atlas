@@ -1,0 +1,88 @@
+{
+  "done": {
+    "Excel, spreadsheets": [
+      "src/atlas/analytics/report.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Pandas": [
+      "src/atlas/analytics/frames.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Matplotlib, Seaborn": [
+      "src/atlas/analytics/report.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Cleaning missing values": [
+      "src/atlas/analytics/frames.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "EDA": [
+      "src/atlas/analytics/frames.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Outliers": [
+      "src/atlas/analytics/frames.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "A/B testing basics": [
+      "src/atlas/analytics/experiment.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Airflow, Dagster": [
+      "src/atlas/warehouse/orchestrate.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "dbt": [
+      "dbt/models/skill_accuracy.sql",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Spark, Kafka, Flink": [
+      "src/atlas/warehouse/spark_job.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Data labelling, annotation": [
+      "src/atlas/data/annotate.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Lakehouse architecture": [
+      "src/atlas/warehouse/star.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Streaming at scale": [
+      "src/atlas/warehouse/stream.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Data governance, privacy": [
+      "src/atlas/warehouse/governance.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Large-scale data curation for training": [
+      "src/atlas/data/curate.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ],
+    "Dataset design and benchmarks": [
+      "src/atlas/data/bench.py",
+      "tests/test_data_skills.py",
+      "results/s2.json"
+    ]
+  },
+  "not_applicable": {
+    "Dashboards: Power BI, Tableau": "Both are proprietary desktop or hosted products not available here; analytics/report.py makes the class report instead.",
+    "Data warehouses: Snowflake, BigQuery": "Both need paid cloud accounts; warehouse/star.py runs the same star schema in DuckDB."
+  }
+}

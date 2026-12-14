@@ -1,6 +1,6 @@
 # Web app
 
-TypeScript and Vite, with no framework: four forms do not need one.
+Plain JavaScript and Vite, with no framework: four forms do not need one.
 
 ```bash
 npm ci && npm run build     # the API serves frontend/dist

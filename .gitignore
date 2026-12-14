@@ -11,3 +11,9 @@ data/*
 !data/README.md
 node_modules/
 frontend/dist/
+
+.dagster/
+dbt/target/
+dbt/logs/
+logs/
+spark-warehouse/
