@@ -1,0 +1,35 @@
+{
+  "config": {
+    "seed": 20261214,
+    "systems": 500,
+    "size": 30
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5"
+  },
+  "data_version": "none (generated from the seed)",
+  "metrics": {
+    "solve_median_relative_error": 3.1631083393965732e-15,
+    "solve_worst_relative_error": 1.6575908951093234e-12,
+    "svd_worst_reconstruction_error": 1.3158381500906049e-15,
+    "gradient_check_error": 4.086384250371826e-11,
+    "hilbert_failure_case": {
+      "4": {
+        "condition_number": 15513.73873892996,
+        "relative_error": 9.57793881803718e-14,
+        "relative_residual": 0.0
+      },
+      "8": {
+        "condition_number": 15257575352.310942,
+        "relative_error": 3.585112236209358e-08,
+        "relative_residual": 2.6773920000597496e-17
+      },
+      "12": {
+        "condition_number": 1.807831628819342e+16,
+        "relative_error": 0.242797060081376,
+        "relative_residual": 9.753139949499287e-17
+      }
+    }
+  }
+}
