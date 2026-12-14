@@ -1,0 +1,59 @@
+{
+  "config": {
+    "data_seed": 7,
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "code_revision": "5f5f5c6",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "with_steps": [
+      {
+        "a_minus_c_is_1": 1.0,
+        "a_minus_c_above_1": 0.9905882352941177,
+        "n_a_minus_c_is_1": 75,
+        "n_a_minus_c_above_1": 425
+      },
+      {
+        "a_minus_c_is_1": 1.0,
+        "a_minus_c_above_1": 0.9976470588235294,
+        "n_a_minus_c_is_1": 75,
+        "n_a_minus_c_above_1": 425
+      },
+      {
+        "a_minus_c_is_1": 1.0,
+        "a_minus_c_above_1": 0.9976470588235294,
+        "n_a_minus_c_is_1": 75,
+        "n_a_minus_c_above_1": 425
+      }
+    ],
+    "answer_only": [
+      {
+        "a_minus_c_is_1": 1.0,
+        "a_minus_c_above_1": 0.9976470588235294,
+        "n_a_minus_c_is_1": 75,
+        "n_a_minus_c_above_1": 425
+      },
+      {
+        "a_minus_c_is_1": 1.0,
+        "a_minus_c_above_1": 0.9929411764705882,
+        "n_a_minus_c_is_1": 75,
+        "n_a_minus_c_above_1": 425
+      },
+      {
+        "a_minus_c_is_1": 1.0,
+        "a_minus_c_above_1": 0.9929411764705882,
+        "n_a_minus_c_is_1": 75,
+        "n_a_minus_c_above_1": 425
+      }
+    ]
+  }
+}

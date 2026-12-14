@@ -81,7 +81,9 @@
     "Transformer internals: self-attention, multi-head, FFN, positional encoding": "src/atlas/llm/model.py",
     "Pretraining data, tokenizers": "src/atlas/llm/data.py, src/atlas/llm/bpe.py",
     "Ablations": "scripts/measure_p4.py",
-    "Lab notebook, run tracking": "scripts/record.py, results/"
+    "Lab notebook, run tracking": "scripts/record.py, results/",
+    "Silent bugs in evaluations": "results/p4_tokenizer_bug.json, tests/test_llm.py",
+    "Honest reporting of negative results": "README.md, results/p4_tokenizer_bug.json"
   },
   "not_applicable": {
     "Sales, negotiation": "ATLAS has no sales activity, and a document written only to tick this would not exercise the skill.",
