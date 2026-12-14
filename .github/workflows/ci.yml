@@ -5,6 +5,16 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust  # throwaway CI database
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      ATLAS_DSN: host=localhost user=postgres dbname=postgres
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

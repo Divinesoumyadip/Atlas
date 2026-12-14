@@ -1,4 +1,4 @@
-.PHONY: setup check measure skills
+.PHONY: setup check measure skills db
 
 setup:
 	uv sync
@@ -8,6 +8,10 @@ check:
 
 measure:
 	uv run python scripts/measure_p0.py
+	uv run python scripts/measure_p1.py
+
+db:
+	./scripts/local_db.sh
 
 skills:
 	uv run python scripts/build_skills.py
