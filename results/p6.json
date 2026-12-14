@@ -2,7 +2,7 @@
   "config": {
     "data_version": "68b0bdfd615a"
   },
-  "code_revision": "0eb53b1",
+  "code_revision": "568b0ad",
   "versions": {
     "python": "3.13.18",
     "numpy": "2.5.5",

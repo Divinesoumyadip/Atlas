@@ -8,7 +8,7 @@
     ],
     "voice_test": "en-gb-x-rp"
   },
-  "code_revision": "0eb53b1",
+  "code_revision": "568b0ad",
   "versions": {
     "python": "3.13.18",
     "numpy": "2.5.5",
