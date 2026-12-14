@@ -1,0 +1,79 @@
+{
+  "config": {
+    "data": "synthetic",
+    "ocr_per_font": 1500,
+    "ocr_epochs": 6
+  },
+  "code_revision": "0eb53b1",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "marking": {
+      "lines": 6559,
+      "line_accuracy": 1.0,
+      "mistakes": 2038,
+      "mistakes_caught": 1.0,
+      "reason_correct": 0.7365063788027478
+    },
+    "ocr": {
+      "DejaVuSans": {
+        "group": "training_fonts",
+        "line_exact": 0.9363636363636364,
+        "character_accuracy": 0.9898477157360406
+      },
+      "DejaVuSerif": {
+        "group": "training_fonts",
+        "line_exact": 0.8545454545454545,
+        "character_accuracy": 0.9695431472081218
+      },
+      "Carlito-Regular": {
+        "group": "training_fonts",
+        "line_exact": 0.8181818181818182,
+        "character_accuracy": 0.9615663524292966
+      },
+      "Caladea-Regular": {
+        "group": "training_fonts",
+        "line_exact": 0.8272727272727273,
+        "character_accuracy": 0.9673676577229877
+      },
+      "CrimsonText-Regular": {
+        "group": "training_fonts",
+        "line_exact": 0.9090909090909091,
+        "character_accuracy": 0.9854967367657723
+      },
+      "FiraSans-Regular": {
+        "group": "training_fonts",
+        "line_exact": 0.8272727272727273,
+        "character_accuracy": 0.9702683103698332
+      },
+      "Cardo-Regular": {
+        "group": "training_fonts",
+        "line_exact": 0.8090909090909091,
+        "character_accuracy": 0.9477882523567803
+      },
+      "AnonymousPro-Regular": {
+        "group": "training_fonts",
+        "line_exact": 0.8227272727272728,
+        "character_accuracy": 0.9644670050761421
+      },
+      "ComicRelief-Regular": {
+        "group": "unseen_fonts",
+        "line_exact": 0.7636363636363637,
+        "character_accuracy": 0.949238578680203
+      },
+      "DejaVuSansMono": {
+        "group": "unseen_fonts",
+        "line_exact": 0.8454545454545455,
+        "character_accuracy": 0.9753444525018129
+      }
+    },
+    "difficulty": {
+      "accuracy": 0.835,
+      "always_majority": 0.516
+    }
+  }
+}

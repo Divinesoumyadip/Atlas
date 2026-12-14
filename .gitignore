@@ -9,3 +9,5 @@ __pycache__/
 .env
 data/*
 !data/README.md
+node_modules/
+frontend/dist/

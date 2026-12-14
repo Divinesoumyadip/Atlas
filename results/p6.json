@@ -1,0 +1,72 @@
+{
+  "config": {
+    "data_version": "68b0bdfd615a"
+  },
+  "code_revision": "0eb53b1",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "retrieval": {
+      "bm25": {
+        "recall@1": 0.529,
+        "recall@1_95ci": [
+          0.367,
+          0.685
+        ],
+        "recall@3": 0.882,
+        "recall@3_95ci": [
+          0.734,
+          0.953
+        ]
+      },
+      "lsa": {
+        "recall@1": 0.5,
+        "recall@1_95ci": [
+          0.341,
+          0.659
+        ],
+        "recall@3": 0.824,
+        "recall@3_95ci": [
+          0.665,
+          0.917
+        ]
+      },
+      "hybrid": {
+        "recall@1": 0.559,
+        "recall@1_95ci": [
+          0.395,
+          0.711
+        ],
+        "recall@3": 0.912,
+        "recall@3_95ci": [
+          0.77,
+          0.97
+        ]
+      },
+      "rerank": {
+        "recall@1": 0.559,
+        "recall@1_95ci": [
+          0.395,
+          0.711
+        ],
+        "recall@3": 0.853,
+        "recall@3_95ci": [
+          0.699,
+          0.936
+        ]
+      }
+    },
+    "best_threshold_on_dev": 0.25,
+    "threshold_in_code": 0.25,
+    "dev_answered_and_refused": [
+      1.0,
+      0.9
+    ],
+    "test_book_questions_answered": 0.8529411764705882,
+    "test_other_questions_refused": 0.8666666666666667
+  }
+}

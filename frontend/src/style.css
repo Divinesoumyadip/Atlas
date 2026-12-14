@@ -1,0 +1,43 @@
+/* A marked exercise book. Red is only for mistakes, green only for correct. */
+:root { --paper: #f4f5f7; --sheet: #fdfdfe; --ink: #17233f; --rule: #c9d2e3; --action: #1f56c4; --wrong: #b8241d; --right: #19703f; --line: 2rem; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 "Hanken Grotesk", system-ui, sans-serif; }
+header, main { max-width: 44rem; margin: 0 auto; padding: 1rem; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem; border-bottom: 2px solid var(--ink); }
+.brand { margin: 0; font-weight: 600; font-size: 1.25rem; }
+nav { display: flex; gap: 1rem; }
+a { color: var(--action); }
+section { margin: 2rem 0 3rem; }
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+h2 { font-size: 1.25rem; }
+label { display: block; margin: .5rem 0; }
+input, textarea, button { font: inherit; color: inherit; }
+input:not([type=file]) { width: 100%; padding: .5rem; border: 1px solid #8793ab; background: var(--sheet); }
+button { padding: .55rem 1rem; margin: .5rem 0; background: var(--action); color: #fff; border: 1px solid var(--action); border-radius: 2px; cursor: pointer; }
+button.plain { background: transparent; color: var(--action); }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+/* The one bold element: the marked working block. */
+.page { position: relative; background: var(--sheet) repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--rule) calc(var(--line) - 1px) var(--line)); border: 1px solid var(--ink); padding: var(--line) .75rem var(--line) 3.75rem; }
+.page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 3rem; border-left: 2px solid var(--ink); opacity: .35; }
+.question, textarea, #marks li { font: 1.15rem/var(--line) Literata, Georgia, serif; }
+.question { margin: 0; }
+textarea { display: block; width: 100%; border: 0; padding: 0; background: transparent; resize: vertical; }
+#marks { list-style: none; margin: var(--line) 0 0; padding: 0; }
+#marks:empty { margin: 0; }
+#marks li { position: relative; }
+.sign { position: absolute; left: -2.6rem; font-size: 1.4rem; }
+.right .sign { color: var(--right); }
+.wrong .sign, .wrong small { color: var(--wrong); }
+#marks small { display: block; font: .9rem/var(--line) "Hanken Grotesk", system-ui, sans-serif; }
+.tutor { font: 1.05rem/1.8 Literata, Georgia, serif; max-width: 65ch; }
+blockquote { margin: .5rem 0; padding-left: 1rem; border-left: 2px solid var(--rule); white-space: pre-line; font: 1rem/1.8 Literata, Georgia, serif; max-width: 65ch; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--rule); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 34rem) {
+  thead { display: none; }
+  tr, td { display: block; }
+  td { border: 0; padding: .1rem 0; }
+  td::before { content: attr(data-label) ": "; font-weight: 600; }
+  tr { border-bottom: 1px solid var(--rule); padding: .5rem 0; }
+}

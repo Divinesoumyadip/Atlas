@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ATLAS algebra</title>
+  </head>
+  <body>
+    <header>
+      <p class="brand">ATLAS</p>
+      <nav><a href="#practise">Practise</a><a href="#book">Ask the book</a><a href="#teacher">Teacher</a></nav>
+    </header>
+    <main>
+      <section id="practise">
+        <h1>Check your working</h1>
+        <form id="work">
+          <label>Your student code <input id="student" pattern="[a-z0-9]{4,16}" required autocomplete="off" placeholder="for example k7m2x9" /></label>
+          <button type="button" id="next" class="plain">Give me a question</button>
+          <div class="page">
+            <p id="question" class="question" aria-live="polite">Ask for a question to begin.</p>
+            <label for="lines" class="hidden">Your working, one step on each line</label>
+            <textarea id="lines" rows="5" placeholder="One step on each line" spellcheck="false" required></textarea>
+            <ol id="marks" aria-live="polite"></ol>
+          </div>
+          <label class="file">Or read it from a picture <input id="photo" type="file" accept="image/png,image/jpeg" /></label>
+          <button id="check">Check my working</button>
+        </form>
+        <p id="note" class="tutor" aria-live="polite"></p>
+      </section>
+      <section id="book">
+        <h2>Ask the book</h2>
+        <form id="ask">
+          <label for="q">Your question</label>
+          <input id="q" maxlength="500" required />
+          <button>Find it in the book</button>
+        </form>
+        <p id="reply" class="tutor" aria-live="polite"></p>
+        <button id="listen" class="plain" hidden>Read it aloud</button>
+        <p id="listen-note" aria-live="polite"></p>
+        <div id="source"></div>
+      </section>
+      <section id="teacher">
+        <h2>Who needs help</h2>
+        <form id="token-form">
+          <label for="token">Teacher token</label>
+          <input id="token" type="password" required />
+          <button>Show my class</button>
+        </form>
+        <p id="teacher-note" aria-live="polite"></p>
+        <table id="class" hidden>
+          <thead><tr><th>Student</th><th>Weakest skill</th><th>Why</th><th>Next step</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

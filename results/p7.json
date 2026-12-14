@@ -1,0 +1,116 @@
+{
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "finetune_problems": 5236,
+    "lora_rank": 4
+  },
+  "code_revision": "0eb53b1",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "runs": [
+      {
+        "seed": 0,
+        "lora_trainable": 24576,
+        "full_trainable": 604800,
+        "base": {
+          "test": 0.992,
+          "harder": 0.034
+        },
+        "lora": {
+          "test": 0.062,
+          "harder": 0.166
+        },
+        "full_finetune": {
+          "test": 0.12,
+          "harder": 0.25
+        },
+        "lora_short": {
+          "test": 0.032,
+          "harder": 0.07
+        },
+        "lora_short_dpo": {
+          "test": 0.084,
+          "harder": 0.02
+        }
+      },
+      {
+        "seed": 1,
+        "lora_trainable": 24576,
+        "full_trainable": 604800,
+        "base": {
+          "test": 0.998,
+          "harder": 0.018
+        },
+        "lora": {
+          "test": 0.044,
+          "harder": 0.086
+        },
+        "full_finetune": {
+          "test": 0.056,
+          "harder": 0.156
+        },
+        "lora_short": {
+          "test": 0.03,
+          "harder": 0.034
+        },
+        "lora_short_dpo": {
+          "test": 0.03,
+          "harder": 0.014
+        }
+      },
+      {
+        "seed": 2,
+        "lora_trainable": 24576,
+        "full_trainable": 604800,
+        "base": {
+          "test": 0.998,
+          "harder": 0.028
+        },
+        "lora": {
+          "test": 0.096,
+          "harder": 0.334
+        },
+        "full_finetune": {
+          "test": 0.162,
+          "harder": 0.658
+        },
+        "lora_short": {
+          "test": 0.078,
+          "harder": 0.088
+        },
+        "lora_short_dpo": {
+          "test": 0.028,
+          "harder": 0.016
+        }
+      }
+    ],
+    "hint_selection": {
+      "random": {
+        "mean": 0.5007097083333333,
+        "sd": 0.007175637354489297
+      },
+      "fixed_rule": {
+        "mean": 0.3168645833333333,
+        "sd": 0.0
+      },
+      "bandit": {
+        "mean": 0.6638333333333333,
+        "sd": 0.0
+      },
+      "q_learning": {
+        "mean": 0.6684083333333333,
+        "sd": 0.021412175274829026
+      },
+      "optimal": 0.6988541666666667
+    }
+  }
+}

@@ -40,7 +40,7 @@ def build(checklist: str, status: dict[str, dict[str, str]]) -> str:
                 mark, note = "n/a", reason
             else:
                 phase_note = status["planned"].get(item, default)
-                if phase_note in ("P0", "P1", "P2", "P3", "P4"):
+                if phase_note in tuple(f"P{n}" for n in range(13)):
                     phase_note = f"{phase_note} phase passed, still open"
                 mark, note = " ", f"planned: {phase_note}"
             counts[mark] += 1

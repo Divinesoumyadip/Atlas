@@ -1,4 +1,4 @@
-.PHONY: setup check measure train skills db
+.PHONY: setup check measure train skills db later app
 
 setup:
 	uv sync
@@ -21,3 +21,11 @@ db:
 
 skills:
 	uv run python scripts/build_skills.py
+
+later:
+	for p in 5 6 7 8 9 10 11 12; do uv run python scripts/measure_p$$p.py || exit 1; done
+
+app:
+	uv run python scripts/build_data.py
+	cd frontend && npm ci && npm run build
+	ATLAS_CHUNKS=data/current/chunks.jsonl ATLAS_WEB=frontend/dist uv run uvicorn atlas.api.app:from_env --factory

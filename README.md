@@ -1,6 +1,6 @@
 # ATLAS
 
-An algebra tutor that answers only from the school's own books. Current phase: **P4, own small language model**.
+An algebra tutor that answers only from the school's own books. Built up to **P12**. P13 (launch) is not started, and no student has used it.
 
 ## Run it
 
@@ -15,6 +15,19 @@ make train     # P4: six small training runs, about 20 minutes on 2 CPU cores
 make skills    # rebuild SKILLS.md
 ```
 
+### Run the app
+
+```bash
+uv run python scripts/build_data.py                     # book -> data/current/chunks.jsonl
+(cd frontend && npm ci && npm run build)
+export ATLAS_CHUNKS=data/current/chunks.jsonl ATLAS_WEB=frontend/dist
+export ATLAS_TEACHER_TOKEN=choose-a-long-one             # needed for the teacher table
+uv run uvicorn atlas.api.app:from_env --factory          # http://localhost:8000
+```
+
+`ATLAS_OCR=data/models/ocr.pt` turns on reading from pictures (made by `scripts/measure_p5.py`).
+Reading aloud needs `espeak-ng`. Tests also need the DejaVu, Carlito and Caladea fonts.
+
 ## What is here
 
 - `src/atlas/maths/`: linear algebra, calculus, probability and exact linear equations.
@@ -23,6 +36,11 @@ make skills    # rebuild SKILLS.md
 - `src/atlas/mastery/`: simulated students and mastery models.
 - `src/atlas/nn/`: autograd, optimisers and an MLP in NumPy.
 - `src/atlas/llm/`: BPE tokenizer, transformer, training and evaluation.
+- `src/atlas/checker/`: line-by-line marking of working, printed-text reader, difficulty.
+- `src/atlas/tutor/`, `api/`, `frontend/`: cited answers, agent, memory, safety, web app.
+- `src/atlas/rl/`, `media/`, `ops/`: hint choice, speech, model registry and drift.
+- `deploy/`, `Dockerfile`: written, **never built or run**.
+- `docs/`: research report, model cards, data, privacy and threat notes.
 - `eval/retrieval_questions.tsv`: 34 questions with the section that answers each.
 - `SKILLS.md`: every checklist item, where it is used or when it is planned.
 - `docs/layout.md`: where each later phase goes.
@@ -80,6 +98,35 @@ Our NumPy autograd and PyTorch give the same loss at every step (largest differe
 - A first run showed about 87% with steps and under 1% without. That was a tokenizer bug
   (merges crossed the end of the prompt). See `results/p4_tokenizer_bug.json`.
 - `GPU_CONFIG` is defined for a rented GPU but has never been trained.
+
+## Measured in P5 to P12
+
+Everything here uses made-up data or our own book, on 2 CPU cores.
+
+| Phase | Result | File |
+| --- | --- | --- |
+| P5 marking | mistakes found 100% (exact algebra, linear only); reason named correctly 74% | `p5.json` |
+| P5 pictures | unseen fonts: 76% and 85% of lines read exactly | `p5.json` |
+| P6 answers | right section in top 3: 91%; book questions answered 85%, others refused 87% | `p6.json` |
+| P7 fine-tuning | larger numbers 2.7% to 19.5% with LoRA, but old skill falls from 99.6% to 6.7% | `p7.json` |
+| P7 hints | learned policy 0.67, fixed rule 0.32, random 0.50, best 0.70 (simulated) | `p7.json` |
+| P8 photo to marks | correct work marked wrong in 43% and 53% of cases | `p8.json` |
+| P8 speech | spoken numbers 100% on an unseen computer voice | `p8.json` |
+| P9 operations | registry, rollback, canary split and drift score run locally | `p9.json` |
+| P10 speed | batching with cache about 20 times faster; 8-bit 99.2%, a quarter of the size | `p10.json` |
+| P11 safety | every quoted sentence is in its source; 74% cite the expected section | `p11.json` |
+| P11 distress | 6 of 10 test messages caught at first | `p11_before_phrase_fix.json` |
+| P12 research | reversing digits did not help with larger numbers | `docs/research_report.md` |
+
+## Failures to know about
+
+- Do not mark from a picture without the student checking the text first.
+- "Why does the inequality sign turn around" quotes section 3.1, not 3.2.
+- The reason given for a mistake is wrong about one time in four.
+- The distress check is a phrase list and alerts nobody.
+- A student code is not a sign-in.
+- The mastery model flatters weak students by about 7 points.
+- API speed was measured inside one process, not over a network.
 
 ## Textbook licence (read before P1)
 

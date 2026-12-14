@@ -1,0 +1,17 @@
+{
+  "name": "atlas-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  },
+  "dependencies": {
+    "@fontsource/hanken-grotesk": "^5.3.1",
+    "@fontsource/literata": "^5.3.1"
+  }
+}

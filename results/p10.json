@@ -1,0 +1,57 @@
+{
+  "config": {
+    "threads": 1
+  },
+  "code_revision": "0eb53b1",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "generate_64_prompts_seconds": {
+      "no_cache": 1.2162436109999817,
+      "kv_cache": 0.7787627369998518,
+      "kv_cache_batched": 0.06044416800000363
+    },
+    "cached_output_identical": true,
+    "float32": {
+      "bytes": 2419200
+    },
+    "quantised": {
+      "8_bit": {
+        "accuracy": 0.992,
+        "bytes": 620600
+      },
+      "6_bit": {
+        "accuracy": 0.994,
+        "bytes": 470712
+      },
+      "4_bit": {
+        "accuracy": 0.976,
+        "bytes": 320824
+      }
+    },
+    "api_in_process_10_concurrent": {
+      "ask": {
+        "p50_ms": 32.33055400005469,
+        "p95_ms": 55.03731229996446,
+        "p99_ms": 66.9744009501437
+      },
+      "check": {
+        "p50_ms": 33.44910850012184,
+        "p95_ms": 56.8794717499372,
+        "p99_ms": 67.56102293996715
+      },
+      "requests_per_second": 279.1951829309255
+    },
+    "top_cpu_ops": {
+      "aten::cat": 20.97609499999998,
+      "aten::addmm": 20.00361899999999,
+      "aten::bmm": 6.187462000000094,
+      "aten::gelu": 4.958562000000018,
+      "aten::copy_": 3.919497999999985
+    }
+  }
+}

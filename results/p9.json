@@ -1,0 +1,26 @@
+{
+  "config": {
+    "seed": 0
+  },
+  "code_revision": "0eb53b1",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "versions_registered": 3,
+    "promotions_refused_by_gate": 0,
+    "live_version": "7b72bf527628",
+    "canary_share_at_10_percent": 0.1023,
+    "psi_same_distribution": 0.00545324257523856,
+    "psi_shifted_distribution": 0.45936317254078396,
+    "kubernetes_objects_parsed_not_deployed": [
+      "Deployment",
+      "Service",
+      "HorizontalPodAutoscaler",
+      "Deployment"
+    ]
+  }
+}
