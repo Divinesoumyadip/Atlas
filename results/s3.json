@@ -1,0 +1,120 @@
+{
+  "config": {
+    "seed": 0,
+    "data": "simulated"
+  },
+  "code_revision": "10f4f5b",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "shap_tree_additivity_error": 6.258487701416016e-07,
+    "boosting_log_loss": {
+      "xgboost": 0.5694716572761536,
+      "lightgbm": 0.5699890845478912,
+      "catboost": 0.5686134441021206
+    },
+    "imbalance": {
+      "positive_share": 0.02745,
+      "plain_at_0.5": {
+        "recall": 0.24561403508771928,
+        "precision": 0.6086956521739131
+      },
+      "class_weights": {
+        "recall": 0.8736842105263158,
+        "precision": 0.16689008042895442
+      },
+      "chosen_threshold": {
+        "recall": 0.6842105263157895,
+        "precision": 0.30660377358490565
+      }
+    },
+    "features_top5": {
+      "mutual_information": [
+        "skill_right",
+        "skill_rate",
+        "last_3_mean",
+        "level",
+        "last_1"
+      ],
+      "l1": [
+        "level",
+        "skill_right",
+        "skill_rate",
+        "all_rate",
+        "skill_tries"
+      ],
+      "forest": [
+        "level",
+        "skill_rate",
+        "all_rate",
+        "skill_right",
+        "last_3_mean"
+      ]
+    },
+    "shap_vs_lime_correlation": 0.5765419483932899,
+    "automl": {
+      "best": {
+        "max_leaf_nodes": 7,
+        "max_iter": 50,
+        "learning_rate": 0.02,
+        "l2_regularization": 10.0
+      },
+      "log_loss": 0.5967633661188544,
+      "default_log_loss": 0.5879915313068612
+    },
+    "map_trustworthiness": {
+      "pca": 0.7743401444788441,
+      "tsne": 0.9606584107327142,
+      "umap": 0.9444231166150671
+    },
+    "anomaly": {
+      "precision": 0.8,
+      "recall": 0.8
+    },
+    "gaussian_process": {
+      "rmse": 0.06838802711938395,
+      "inside_2sd_with_noise": 0.85,
+      "largest_gap_to_sklearn_kernel_ridge": 7.105427357601002e-15
+    },
+    "forecast_mae": {
+      "seasonal_naive": 10.739171012557897,
+      "arima": 7.1246965062020315
+    },
+    "bayes_net_tracing": {
+      "fitted": {
+        "prior": 0.2,
+        "learn": 0.08,
+        "guess": 0.35,
+        "slip": 0.15
+      },
+      "log_loss": 0.6181888054135042,
+      "base_rate_log_loss": 0.6661775920943798
+    },
+    "uplift": {
+      "correlation_with_true_effect": 0.9956878284924202,
+      "mean_gain_hint_everyone": 0.07643563314792011,
+      "mean_gain_hint_by_model": 0.08274991023324774,
+      "mean_true_effect_in_training": 0.07463809895404497
+    },
+    "online": {
+      "first_10_batches": 0.6256,
+      "last_10_batches": 0.6885882352941176,
+      "test_accuracy": 0.6790669615926
+    },
+    "active_learning_accuracy_at_60_labels": {
+      "random": 0.7963,
+      "uncertain": 0.7806
+    },
+    "learning_theory": {
+      "intervals_shatter_2_points": true,
+      "intervals_shatter_3_points": false,
+      "train_error": 0.12,
+      "test_error": 0.125,
+      "vc_bound": 0.4113645600254941
+    }
+  }
+}

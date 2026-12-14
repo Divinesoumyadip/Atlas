@@ -132,7 +132,21 @@
     "Streaming at scale": "src/atlas/warehouse/stream.py, tests/test_data_skills.py, results/s2.json",
     "Data governance, privacy": "src/atlas/warehouse/governance.py, tests/test_data_skills.py, results/s2.json",
     "Large-scale data curation for training": "src/atlas/data/curate.py, tests/test_data_skills.py, results/s2.json",
-    "Dataset design and benchmarks": "src/atlas/data/bench.py, tests/test_data_skills.py, results/s2.json"
+    "Dataset design and benchmarks": "src/atlas/data/bench.py, tests/test_data_skills.py, results/s2.json",
+    "Gradient boosting: XGBoost, LightGBM, CatBoost": "src/atlas/classical/tabular.py, tests/test_classical.py, results/s3.json",
+    "PCA, t-SNE, UMAP": "src/atlas/classical/structure.py, tests/test_classical.py, results/s3.json",
+    "Imbalanced data": "src/atlas/classical/tabular.py, tests/test_classical.py, results/s3.json",
+    "Feature selection": "src/atlas/classical/tabular.py, tests/test_classical.py, results/s3.json",
+    "Time series: ARIMA, forecasting": "src/atlas/classical/forecast.py, tests/test_classical.py, results/s3.json",
+    "Anomaly detection": "src/atlas/classical/structure.py, tests/test_classical.py, results/s3.json",
+    "Bayesian models, Gaussian processes": "src/atlas/classical/structure.py, tests/test_classical.py, results/s3.json",
+    "Model explainability: SHAP, LIME": "src/atlas/classical/tabular.py, tests/test_classical.py, results/s3.json",
+    "Learning theory: VC dimension, generalization bounds": "src/atlas/classical/inference.py, tests/test_classical.py, results/s3.json",
+    "Probabilistic graphical models": "src/atlas/classical/inference.py, tests/test_classical.py, results/s3.json",
+    "Kernel methods": "src/atlas/classical/structure.py, tests/test_classical.py, results/s3.json",
+    "Causal ML, uplift modelling": "src/atlas/classical/inference.py, tests/test_classical.py, results/s3.json",
+    "Online and active learning": "src/atlas/classical/online.py, tests/test_classical.py, results/s3.json",
+    "AutoML": "src/atlas/classical/tabular.py, tests/test_classical.py, results/s3.json"
   },
   "not_applicable": {
     "Sales, negotiation": "ATLAS has no sales activity, and a document written only to tick this would not exercise the skill.",
