@@ -26,11 +26,12 @@ from typing import Annotated
 import numpy as np
 import torch
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel, Field
 
+from atlas.agentic.patterns import stream
 from atlas.checker import ocr
 from atlas.checker.expr import parse
 from atlas.checker.synthetic import SKILLS, working
@@ -139,6 +140,10 @@ def create_app(
     @app.post("/api/ask")
     def ask(body: Message) -> Turn:
         return cached(body.message)
+
+    @app.post("/api/ask/stream")
+    def ask_stream(body: Message) -> StreamingResponse:
+        return StreamingResponse(stream(cached(body.message).reply), media_type="text/event-stream")
 
     @app.post("/api/check")
     def check(body: Work) -> Turn:

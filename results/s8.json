@@ -1,0 +1,27 @@
+{
+  "config": {
+    "seed": 0,
+    "data": "sklearn digits, made-up student"
+  },
+  "code_revision": "42bb81c",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "vae_loss_first_last": [
+      44.87479019165039,
+      24.907018508911133
+    ],
+    "gan_distance_to_real": 1.6912139654159546,
+    "noise_distance_to_real": 3.5487377643585205,
+    "gan_spread": 0.22299699485301971,
+    "real_spread": 0.2302519828081131,
+    "practice_steps_random": 34.356,
+    "practice_steps_q": 18.374,
+    "injection_attacks_caught": 0.6,
+    "injection_false_alarms": 0.0
+  }
+}

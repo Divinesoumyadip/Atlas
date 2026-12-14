@@ -1,0 +1,95 @@
+{
+  "config": {
+    "seed": 0,
+    "base_model": "with_steps-0"
+  },
+  "code_revision": "42bb81c",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "chat_api_right_answer": 0.08,
+    "chat_api_rejects_empty": true,
+    "scaling": {
+      "grid": [
+        {
+          "parameters": 27904,
+          "steps": 200,
+          "loss": 1.3028448820114136,
+          "compute": 5580800
+        },
+        {
+          "parameters": 27904,
+          "steps": 400,
+          "loss": 1.0731250047683716,
+          "compute": 11161600
+        },
+        {
+          "parameters": 27904,
+          "steps": 800,
+          "loss": 0.7621016502380371,
+          "compute": 22323200
+        },
+        {
+          "parameters": 104960,
+          "steps": 200,
+          "loss": 1.0137836933135986,
+          "compute": 20992000
+        },
+        {
+          "parameters": 104960,
+          "steps": 400,
+          "loss": 0.7062509655952454,
+          "compute": 41984000
+        },
+        {
+          "parameters": 104960,
+          "steps": 800,
+          "loss": 0.5485352277755737,
+          "compute": 83968000
+        },
+        {
+          "parameters": 406528,
+          "steps": 200,
+          "loss": 0.7565725445747375,
+          "compute": 81305600
+        },
+        {
+          "parameters": 406528,
+          "steps": 400,
+          "loss": 0.6131385564804077,
+          "compute": 162611200
+        },
+        {
+          "parameters": 406528,
+          "steps": 800,
+          "loss": 0.5340328216552734,
+          "compute": 325222400
+        }
+      ],
+      "loss_falls_as_compute_to_the_minus": 0.21910624021175792
+    },
+    "reward_model_pair_accuracy_unseen": 0.8949999809265137,
+    "post_training_pipeline": [
+      {
+        "stage": "base",
+        "solved": 0.985,
+        "promoted": true
+      },
+      {
+        "stage": "supervised",
+        "solved": 0.99,
+        "promoted": true
+      },
+      {
+        "stage": "preference",
+        "solved": 0.985,
+        "promoted": true
+      }
+    ],
+    "base_accuracy": 0.985
+  }
+}

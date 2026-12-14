@@ -1,0 +1,59 @@
+{
+  "config": {
+    "seed": 0
+  },
+  "code_revision": "42bb81c",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "agent_suite": {
+      "runs": 50,
+      "steps_per_run": 2.0,
+      "failed_step_share": 0.0,
+      "seconds_per_run": 0.04234241591997488,
+      "tasks_passed_share": 1.0
+    },
+    "planned_run_steps": 2,
+    "without_approval_calculator_ran": false,
+    "resumed_job_answer": "42.0",
+    "patterns": {
+      "route": "check",
+      "chain": "2x = 4",
+      "parallel_answers": 8,
+      "evaluator_attempts": 4,
+      "orchestrated_sections": "2",
+      "stream_events": 8
+    },
+    "share_passed_with_30pc_timeouts_retries_0": 0.8,
+    "share_passed_with_30pc_timeouts_retries_2": 1.0,
+    "answer_cache": {
+      "seconds_without": 0.014754921000076138,
+      "seconds_with": 0.00024875799999790615
+    },
+    "coding_agent": {
+      "bugs": 18,
+      "fixed_share": 1.0,
+      "mean_edits_tried": 10.0
+    },
+    "mcp_tools_listed": [
+      "search_textbook",
+      "check_steps"
+    ],
+    "langgraph_reply": "Check: x=5",
+    "api_operations_read_from_docs": 10,
+    "feedback_learning_share_best_style_last_500": 1.0,
+    "learned_tool_routing": [
+      "search",
+      "check",
+      "support"
+    ],
+    "debate_right_share": 1.0,
+    "careless_alone_right_share": 0.08,
+    "long_term_memory_survives_restart": true,
+    "browser_agent_read_answer": true
+  }
+}

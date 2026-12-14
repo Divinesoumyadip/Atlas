@@ -1,0 +1,85 @@
+{
+  "config": {
+    "seed": 0,
+    "base_model": "with_steps-0",
+    "test_problems": 300
+  },
+  "code_revision": "42bb81c",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.10.0",
+    "torch": "2.15.0"
+  },
+  "metrics": {
+    "few_shot": {
+      "no_examples": 1.0,
+      "one_example": 0.03
+    },
+    "instruction_tuning": {
+      "Show every step.": {
+        "right_format": 1.0,
+        "right_answer": 0.955
+      },
+      "Give only the answer.": {
+        "right_format": 1.0,
+        "right_answer": 0.76
+      }
+    },
+    "forced_json": {
+      "valid_json": 1.0,
+      "right_answer": 0.49
+    },
+    "tool_calls": {
+      "good_accepted": "check_working",
+      "bad_rejected": 3
+    },
+    "mixed_old_and_new_data": {
+      "before": {
+        "old": 0.99,
+        "harder": 0.023333333333333334
+      },
+      "after": {
+        "old": 0.9466666666666667,
+        "harder": 0.32
+      }
+    },
+    "qlora": {
+      "trainable": 24576,
+      "old": 0.87,
+      "harder": 0.056666666666666664
+    },
+    "distillation": {
+      "alone": 0.25666666666666665,
+      "distilled": 0.36,
+      "student_parameters": 104960
+    },
+    "speculative": {
+      "tokens_per_target_call": 3.85974025974026,
+      "same_as_greedy": true
+    },
+    "search_with_verifier": {
+      "greedy": 0.27,
+      "best_of_16": 0.69,
+      "greedy_process_reward": 0.49166666666666664
+    },
+    "reward_tuning_harder": {
+      "before": 0.32,
+      "after": 0.32
+    },
+    "mixture_of_experts_accuracy": 0.7066666666666667,
+    "sliding_window_accuracy": {
+      "8": 0.13,
+      "16": 0.98,
+      "48": 1.0
+    },
+    "multimodal_answer_from_picture": 0.0,
+    "cost_model_example": {
+      "flops": 2.16e+18,
+      "hours": 6.0,
+      "cost": 12.0,
+      "assumed": "120M params, 3B tokens, 100 TFLOP/s, $2/hour"
+    },
+    "base_parameters": 604800
+  }
+}
