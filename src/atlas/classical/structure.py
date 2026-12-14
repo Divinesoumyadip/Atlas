@@ -21,7 +21,9 @@ def maps(x: Array, seed: int = 0) -> dict[str, float]:
     drawn = {
         "pca": PCA(2).fit_transform(x),
         "tsne": TSNE(2, random_state=seed, perplexity=20).fit_transform(x),
-        "umap": UMAP(n_components=2, random_state=seed, n_jobs=1).fit_transform(x),
+        "umap": UMAP(
+            n_components=2, random_state=seed, n_jobs=1, compatibility_layout=True
+        ).fit_transform(x),
     }
     return {name: float(trustworthiness(x, y, n_neighbors=10)) for name, y in drawn.items()}
 

@@ -101,6 +101,7 @@ def auto_search(x: Array, y: Labels, seed: int = 0) -> dict[str, object]:
         {"learning_rate": [0.02, 0.05, 0.1, 0.3], "max_leaf_nodes": [7, 15, 31, 63],
          "max_iter": [50, 100, 200], "l2_regularization": [0.0, 1.0, 10.0]},
         n_candidates=24, factor=3, scoring="neg_log_loss", cv=3, random_state=seed,
+        min_resources="exhaust",
     )  # fmt: skip
     search.fit(x, y)
     default = HistGradientBoostingClassifier(random_state=seed).fit(x, y)

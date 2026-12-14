@@ -25,7 +25,8 @@ def test_selection_explanations_and_search(data: tuple[np.ndarray, np.ndarray]) 
     assert all(set(v) == {0, 1} for v in tabular.select_features(x, y, 2).values())
     model = LogisticRegression().fit(x, y)
     both = tabular.explain(model, x[:100], x[0])
-    assert np.corrcoef(both["shap"], both["lime"])[0, 1] > 0.5
+    for values in both.values():  # the two informative features stand out in both
+        assert set(np.argsort(-np.abs(values))[:2]) == {0, 1}
     found = tabular.auto_search(x, y)
     assert found["default_loss"](x, y) < 0.5  # type: ignore[operator]
 

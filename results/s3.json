@@ -3,7 +3,7 @@
     "seed": 0,
     "data": "simulated"
   },
-  "code_revision": "10f4f5b",
+  "code_revision": "a889061",
   "versions": {
     "python": "3.13.18",
     "numpy": "2.5.5",
@@ -60,10 +60,10 @@
       "best": {
         "max_leaf_nodes": 7,
         "max_iter": 50,
-        "learning_rate": 0.02,
+        "learning_rate": 0.1,
         "l2_regularization": 10.0
       },
-      "log_loss": 0.5967633661188544,
+      "log_loss": 0.5714456275587547,
       "default_log_loss": 0.5879915313068612
     },
     "map_trustworthiness": {
